@@ -12,8 +12,9 @@ public class ContainerManagementSystem extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        scene = new Scene(fxmlLoader("Login"), 1000, 600);
+        scene = new Scene(fxmlLoader("Login"), 1280, 720);
         stage.setScene(scene);
+        stage.setFullScreen(true);
         stage.show();
     }
 
