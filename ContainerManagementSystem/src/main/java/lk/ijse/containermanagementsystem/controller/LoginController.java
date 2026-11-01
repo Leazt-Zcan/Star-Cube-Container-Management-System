@@ -1,5 +1,6 @@
 package lk.ijse.containermanagementsystem.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -21,11 +22,18 @@ public class LoginController implements Initializable{
     private TextField inputTextUser;
 
     @FXML
-    void clickBtnLogin(ActionEvent event) {
-
+    private Button powerBtn;
+    
+    @FXML
+    void clickBtnLogin(ActionEvent event) throws IOException{
+        
+    }
+    
+    @FXML
+    void clickBtnPower(ActionEvent event) throws IOException{
+        System.exit(0);
     }
 
-    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
     

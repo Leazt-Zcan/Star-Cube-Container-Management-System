@@ -1,0 +1,52 @@
+.power-button {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.power-button:hover {
+    -fx-background-color: #f1f1f1;
+}
+
+.login-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #4fac5e;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-border-color: #4fac5e;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+
+.login-button:hover {
+    -fx-background-color: #4fac5e;
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #105040;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #105040;
+    -fx-text-fill: #ffffff;
+}
+
+.exit-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #ac0000;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.exit-button:hover {
+    -fx-background-color: #ffd2d2;
+}
+
+
+
+/* meka texts #105040 */
+/* meka subtext #9FBFB3 */
+
