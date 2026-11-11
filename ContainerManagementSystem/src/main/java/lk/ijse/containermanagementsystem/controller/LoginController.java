@@ -9,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import lk.ijse.containermanagementsystem.ContainerManagementSystem;
 
 public class LoginController implements Initializable{
 
@@ -26,7 +27,7 @@ public class LoginController implements Initializable{
     
     @FXML
     void clickBtnLogin(ActionEvent event) throws IOException{
-        
+        ContainerManagementSystem.getScene().setRoot(ContainerManagementSystem.fxmlLoader("Layout"));        
     }
     
     @FXML

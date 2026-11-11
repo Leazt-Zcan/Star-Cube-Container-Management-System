@@ -23,30 +23,32 @@
 }
 
 .nav-button {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #105040;
+    -fx-background-color: #2C2C2E;
+    -fx-text-fill: #FFFFFF;
     -fx-background-radius: 10;
     -fx-cursor: hand;
 }
 
 .nav-button:hover {
-    -fx-background-color: #105040;
+    -fx-background-color: #3B3B3F;
     -fx-text-fill: #ffffff;
 }
 
 .exit-button {
-    -fx-background-color: #ffffff;
+    -fx-background-color: none;
     -fx-text-fill: #ac0000;
     -fx-background-radius: 10;
     -fx-cursor: hand;
 }
 
 .exit-button:hover {
-    -fx-background-color: #ffd2d2;
+    -fx-background-color: #3B3B3F;
 }
 
 
+/* YES button wlta meka dnna bg color #0c66ab */
 
+/* old */
 /* meka texts #105040 */
 /* meka subtext #9FBFB3 */
 
