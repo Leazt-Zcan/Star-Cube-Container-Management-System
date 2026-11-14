@@ -18,14 +18,14 @@
             <Insets left="304.0" />
          </BorderPane.margin>
          <children>
-            <HBox alignment="CENTER_LEFT" layoutX="72.0" layoutY="10.0" prefHeight="120.0" prefWidth="1620.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <HBox alignment="CENTER_LEFT" layoutX="72.0" layoutY="10.0" prefHeight="120.0" prefWidth="1620.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="[Current Window] ">
+                  <Text fx:id="currentWindowText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Dashboard" wrappingWidth="424.0099792480469">
                      <font>
                         <Font name="Google Sans Bold" size="35.0" />
                      </font>
                      <HBox.margin>
-                        <Insets left="40.0" />
+                        <Insets />
                      </HBox.margin>
                   </Text>
                </children>
@@ -55,7 +55,7 @@
                <children>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Dashboard" textFill="#105040" wrapText="true">
+                        <Button fx:id="navBtnDashboard" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnDashboard" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Dashboard" textFill="#105040" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -67,7 +67,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Customers" wrapText="true">
+                        <Button fx:id="navBtnInventory" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnInventory" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Inventory" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -79,7 +79,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Suppliers" wrapText="true">
+                        <Button fx:id="navBtnCustomer" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnCustomer" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Customers" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -91,7 +91,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Containers" wrapText="true">
+                        <Button fx:id="navBtnContainer" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnContainer" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Containers" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -103,7 +103,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Container Categories" wrapText="true">
+                        <Button fx:id="navBtnContCategory" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnContCategory" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Container Categories" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -115,7 +115,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Yard Locations" wrapText="true">
+                        <Button fx:id="navBtnYard" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnYard" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Yard Locations" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -127,7 +127,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Inventory" wrapText="true">
+                        <Button fx:id="navBtnSupplier" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnSupplier" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Suppliers" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -139,7 +139,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Purchases" wrapText="true">
+                        <Button fx:id="navBtnPurchase" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnPurchase" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Purchases" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -151,7 +151,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Quotations" wrapText="true">
+                        <Button fx:id="navBtnQuotation" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnQuotation" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Quotations" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -163,7 +163,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Sales" wrapText="true">
+                        <Button fx:id="navBtnSale" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnSale" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Sales" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -175,7 +175,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Reports" wrapText="true">
+                        <Button fx:id="navBtnReport" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnReport" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Reports" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -187,7 +187,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Users" wrapText="true">
+                        <Button fx:id="navBtnUsers" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnUsers" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Users" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -199,7 +199,7 @@
                   </VBox>
                   <VBox prefHeight="60.0" prefWidth="300.0">
                      <children>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Backup" wrapText="true">
+                        <Button fx:id="navBtnBackup" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickBtnBackup" prefHeight="50.0" prefWidth="300.0" styleClass="nav-button" text="Backup" wrapText="true">
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" top="10.0" />
                            </VBox.margin>
@@ -230,7 +230,7 @@
       </AnchorPane>
    </left>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" BorderPane.alignment="CENTER">
+      <AnchorPane fx:id="mainPane" prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets left="4.0" top="6.0" />
          </BorderPane.margin>

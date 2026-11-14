@@ -6,14 +6,129 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Text;
 import lk.ijse.containermanagementsystem.ContainerManagementSystem;
 
 public class LayoutController implements Initializable{
 
     @FXML
+    private AnchorPane mainPane;
+    
+    @FXML
+    private Text currentWindowText;
+
+    @FXML
+    private Button navBtnBackup;
+
+    @FXML
+    private Button navBtnContCategory;
+
+    @FXML
+    private Button navBtnContainer;
+
+    @FXML
+    private Button navBtnCustomer;
+
+    @FXML
+    private Button navBtnDashboard;
+
+    @FXML
+    private Button navBtnInventory;
+
+    @FXML
     private Button navBtnLogout;
 
+    @FXML
+    private Button navBtnPurchase;
+
+    @FXML
+    private Button navBtnQuotation;
+
+    @FXML
+    private Button navBtnReport;
+
+    @FXML
+    private Button navBtnSale;
+
+    @FXML
+    private Button navBtnSupplier;
+
+    @FXML
+    private Button navBtnUsers;
+
+    @FXML
+    private Button navBtnYard;
+
+    @FXML
+    void clickBtnBackup(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnContCategory(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnContainer(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnCustomer(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnDashboard(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Dashboard");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+    }
+
+    @FXML
+    void clickBtnInventory(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnPurchase(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnQuotation(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnReport(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnSale(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnSupplier(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnUsers(ActionEvent event) {
+
+    }
+
+    @FXML
+    void clickBtnYard(ActionEvent event) {
+
+    }
+    
     @FXML
     void clickNavBtnLogout(ActionEvent event) throws IOException {
         ContainerManagementSystem.getScene().setRoot(ContainerManagementSystem.fxmlLoader("Login"));
@@ -21,7 +136,20 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        try{
+            Parent dashboardView = ContainerManagementSystem.fxmlLoader("Dashboard");
+            setAnchorAlignment(dashboardView);
+            mainPane.getChildren().setAll(dashboardView);
+        }catch (IOException e){
+            e.printStackTrace();
+        }        
+    }
     
+    private void setAnchorAlignment(Parent fxml) {
+        AnchorPane.setTopAnchor(fxml, 0.0);
+        AnchorPane.setBottomAnchor(fxml, 0.0);
+        AnchorPane.setRightAnchor(fxml, 0.0);
+        AnchorPane.setLeftAnchor(fxml, 0.0);
     }
     
 }
