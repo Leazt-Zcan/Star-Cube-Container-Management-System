@@ -20,6 +20,22 @@
     -fx-border-color: #3B3B3F;
 }
 
+.custom-textfield {
+    -fx-background-color: none;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-border-color: #3B3B3F;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #a2a2a2;
+}
+
+.custom-textfield:focused {
+    -fx-border-color: #0c66ab;
+    -fx-border-width: 2;
+}
+
+
 .highlight-button {
     -fx-background-color: #0c66ab;
     -fx-text-fill: #ffffff;
@@ -29,6 +45,10 @@
 
 .highlight-button:hover {
     -fx-background-color: linear-gradient(to right, #00274D,#0c66ab);
+}
+
+.highlight-button:pressed {
+    -fx-background-color: #00274D;
 }
 
 .nonhighlight-button {
@@ -43,6 +63,10 @@
 
 .nonhighlight-button:hover {
     -fx-background-color: #3b3b3f;
+}
+
+.nonhighlight-button:pressed {
+    -fx-background-color: #a2a2a2;
 }
 
 .custom-table {

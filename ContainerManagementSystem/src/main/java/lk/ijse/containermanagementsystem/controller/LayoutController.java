@@ -78,8 +78,11 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnCustomer(ActionEvent event) {
-
+    void clickBtnCustomer(ActionEvent event) throws IOException{
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Customer");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Customer Management");
     }
 
     @FXML
@@ -87,11 +90,15 @@ public class LayoutController implements Initializable{
         Parent dashboardView = ContainerManagementSystem.fxmlLoader("Dashboard");
         setAnchorAlignment(dashboardView);
         mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Dashboard");
     }
 
     @FXML
-    void clickBtnInventory(ActionEvent event) {
-
+    void clickBtnInventory(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Inventory");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Inventory Management");
     }
 
     @FXML
@@ -115,8 +122,11 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnSupplier(ActionEvent event) {
-
+    void clickBtnSupplier(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Supplier");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Supplier Management");
     }
 
     @FXML
