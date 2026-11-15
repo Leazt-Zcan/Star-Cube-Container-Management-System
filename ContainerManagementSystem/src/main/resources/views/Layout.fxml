@@ -20,7 +20,7 @@
          <children>
             <HBox alignment="CENTER_LEFT" layoutX="72.0" layoutY="10.0" prefHeight="120.0" prefWidth="1620.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <Text fx:id="currentWindowText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Dashboard" wrappingWidth="424.0099792480469">
+                  <Text fx:id="currentWindowText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Dashboard" wrappingWidth="700.0">
                      <font>
                         <Font name="Google Sans Bold" size="35.0" />
                      </font>

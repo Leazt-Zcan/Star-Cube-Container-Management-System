@@ -68,17 +68,23 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnContCategory(ActionEvent event) {
-
+    void clickBtnContCategory(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("ContCategory");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Container Category Management");
     }
 
     @FXML
-    void clickBtnContainer(ActionEvent event) {
-
+    void clickBtnContainer(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Container");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Container Management");
     }
 
     @FXML
-    void clickBtnCustomer(ActionEvent event) throws IOException{
+    void clickBtnCustomer(ActionEvent event) throws IOException {
         Parent dashboardView = ContainerManagementSystem.fxmlLoader("Customer");
         setAnchorAlignment(dashboardView);
         mainPane.getChildren().setAll(dashboardView);
@@ -135,8 +141,11 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnYard(ActionEvent event) {
-
+    void clickBtnYard(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Yard");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("Yard Location Management");
     }
     
     @FXML

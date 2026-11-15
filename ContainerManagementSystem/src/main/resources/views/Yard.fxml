@@ -1,8 +1,274 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-
-<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
-    
+<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="900.0" prefWidth="1540.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
+         <children>
+            <VBox prefHeight="250.0" prefWidth="100.0" styleClass="divide-box">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Yard Details">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="95.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Zone" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Block Code" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Slot No" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="90.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Capacity" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Status" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="320.0" prefWidth="100.0">
+               <children>
+                  <HBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: none;">
+                     <children>
+                        <HBox prefHeight="100.0" prefWidth="740.0" spacing="20.0">
+                           <children>
+                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Add" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Bold" size="20.0" />
+                                 </font>
+                              </Button>
+                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Update" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Bold" size="20.0" />
+                                 </font>
+                              </Button>
+                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Delete" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Bold" size="20.0" />
+                                 </font>
+                              </Button>
+                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="nonhighlight-button" text="Clear" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Bold" size="20.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <VBox prefHeight="100.0" prefWidth="800.0">
+                           <children>
+                              <TextField prefHeight="50.0" promptText="Search by zone/ block" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="20.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                           <padding>
+                              <Insets left="350.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <TableView prefHeight="240.0" prefWidth="1540.0" styleClass="custom-table">
+                    <columns>
+                      <TableColumn prefWidth="89.66666412353516" text="ID" />
+                      <TableColumn prefWidth="286.3333435058594" text="Zone" />
+                        <TableColumn minWidth="0.0" prefWidth="302.66668701171875" text="Block" />
+                        <TableColumn prefWidth="270.6666259765625" text="Slot" />
+                        <TableColumn prefWidth="285.3333740234375" text="Capacity" />
+                        <TableColumn prefWidth="321.3333740234375" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox prefHeight="270.0" prefWidth="100.0" styleClass="divide-box">
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Move Container">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="95.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="Container No" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="From Location" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
+                           <children>
+                              <Label text="To Location" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Move" textFill="WHITE">
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="Google Sans Bold" size="20.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>
