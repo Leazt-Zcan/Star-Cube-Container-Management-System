@@ -136,8 +136,11 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnUsers(ActionEvent event) {
-
+    void clickBtnUsers(ActionEvent event) throws IOException {
+        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Users");
+        setAnchorAlignment(dashboardView);
+        mainPane.getChildren().setAll(dashboardView);
+        currentWindowText.setText("User Management");
     }
 
     @FXML
