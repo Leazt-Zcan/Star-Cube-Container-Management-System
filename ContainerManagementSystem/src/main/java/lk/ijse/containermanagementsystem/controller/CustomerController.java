@@ -427,7 +427,9 @@ public class CustomerController implements Initializable{
     @FXML
     void clickClearBtn(ActionEvent event) {
         cleanFields();
-        selectedCustomer = null;
+        if(selectedCustomer != null){
+            selectedCustomer = null;
+        };
     }
 
     private void cleanFields() {

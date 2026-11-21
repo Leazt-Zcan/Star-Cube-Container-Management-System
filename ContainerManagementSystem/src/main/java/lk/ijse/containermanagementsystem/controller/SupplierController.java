@@ -401,12 +401,12 @@ public class SupplierController implements Initializable {
             return;
         }
         
-        String cusID = selectedSupplier.getId();
+        String supID = selectedSupplier.getId();
 
-        if (!cusID.matches(SUPPLIER_ID_REGEX)) {
+        if (!supID.matches(SUPPLIER_ID_REGEX)) {
             showErrorNotification("Error", "Something went wrong");
         } else {
-            deleteSupplier(cusID);
+            deleteSupplier(supID);
             cleanFields();
             selectedSupplier = null;
             loadSupplierTable();
@@ -522,7 +522,9 @@ public class SupplierController implements Initializable {
     @FXML
     void clickClearFields(ActionEvent event) {
         cleanFields();
-        selectedSupplier = null;
+        if(selectedSupplier != null){
+            selectedSupplier = null;
+        };
     }
     
     public static void showErrorNotification(String title, String text) {

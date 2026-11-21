@@ -89,7 +89,7 @@ public enum ContainerType {
     TANK{
         @Override
         public String getName(){
-            return "ISO Tank";
+            return "Tank";
         }
         
         @Override
