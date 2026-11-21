@@ -1,0 +1,35 @@
+/* Main notification */
+.notification {
+    -fx-background-color: #1e1e2e;
+    -fx-background-radius: 10px;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+
+    -fx-padding: 15px;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0, 0, 0, 0.35),
+        15, 0, 0, 4
+    );
+}
+
+/* Notification title */
+.notification .notification-title {
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Notification text */
+.notification .notification-text {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+}
+
+/* Close button */
+.notification .close-button {
+    -fx-background-color: transparent;
+}
+

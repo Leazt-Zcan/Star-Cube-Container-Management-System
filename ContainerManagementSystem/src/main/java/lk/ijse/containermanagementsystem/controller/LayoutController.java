@@ -69,41 +69,31 @@ public class LayoutController implements Initializable{
 
     @FXML
     void clickBtnContCategory(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("ContCategory");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("ContCategory");
         currentWindowText.setText("Container Category Management");
     }
 
     @FXML
     void clickBtnContainer(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Container");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Container");
         currentWindowText.setText("Container Management");
     }
 
     @FXML
     void clickBtnCustomer(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Customer");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Customer");
         currentWindowText.setText("Customer Management");
     }
 
     @FXML
     void clickBtnDashboard(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Dashboard");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Dashboard");
         currentWindowText.setText("Dashboard");
     }
 
     @FXML
     void clickBtnInventory(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Inventory");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Inventory");
         currentWindowText.setText("Inventory Management");
     }
 
@@ -129,25 +119,19 @@ public class LayoutController implements Initializable{
 
     @FXML
     void clickBtnSupplier(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Supplier");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Supplier");
         currentWindowText.setText("Supplier Management");
     }
 
     @FXML
     void clickBtnUsers(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Users");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Users");
         currentWindowText.setText("User Management");
     }
 
     @FXML
     void clickBtnYard(ActionEvent event) throws IOException {
-        Parent dashboardView = ContainerManagementSystem.fxmlLoader("Yard");
-        setAnchorAlignment(dashboardView);
-        mainPane.getChildren().setAll(dashboardView);
+        loadFxml("Yard");
         currentWindowText.setText("Yard Location Management");
     }
     
@@ -158,13 +142,18 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
         try{
-            Parent dashboardView = ContainerManagementSystem.fxmlLoader("Dashboard");
-            setAnchorAlignment(dashboardView);
-            mainPane.getChildren().setAll(dashboardView);
+            loadFxml("Dashboard");
         }catch (IOException e){
             e.printStackTrace();
         }        
+    }
+    
+    private void loadFxml (String fxml)throws IOException {
+        Parent parent = ContainerManagementSystem.fxmlLoader(fxml);
+        setAnchorAlignment(parent);
+        mainPane.getChildren().setAll(parent);
     }
     
     private void setAnchorAlignment(Parent fxml) {
