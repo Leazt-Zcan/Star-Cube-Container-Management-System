@@ -14,7 +14,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -22,10 +21,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import lk.ijse.containermanagementsystem.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Supplier;
 import lk.ijse.containermanagementsystem.model.table.SupplierTbl;
-import org.controlsfx.control.Notifications;
 
 public class SupplierController implements Initializable {
 
@@ -172,7 +171,7 @@ public class SupplierController implements Initializable {
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
         } else if (search.matches(SUPPLIER_SEARCH_REGEX)) {
@@ -210,7 +209,7 @@ public class SupplierController implements Initializable {
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
         } else if (search.isEmpty()) {
             loadSupplierTable();
@@ -246,17 +245,17 @@ public class SupplierController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Supplier Saved Successfully!");
+                Notify.showNotification("Success", "Supplier Saved Successfully!");
                 loadSupplierTable();
             } else {
-                showErrorNotification("Error", "Something went wrong!");
+                Notify.showErrorNotification("Error", "Something went wrong!");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong!");
+            Notify.showErrorNotification("Error", "Something went wrong!");
         }
 
     }
@@ -271,17 +270,17 @@ public class SupplierController implements Initializable {
         String supCountry = supplierCountryText.getText().trim();
 
         if (!supName.matches(SUPPLIER_NAME_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Name!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Name!");
         } else if (!supContact.matches(SUPPLIER_CONTACT_REGEX)) {
-            showErrorNotification("Error", "Invalid Contact Person Name!");
+            Notify.showErrorNotification("Error", "Invalid Contact Person Name!");
         } else if (!supPhone.matches(SUPPLIER_PHONE_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Phone!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Phone!");
         } else if (!supEmail.matches(SUPPLIER_EMAIL_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Email!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Email!");
         } else if (!supAddress.matches(SUPPLIER_ADDRESS_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Address!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Address!");
         } else if (!supCountry.matches(SUPPLIER_COUNTRY_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Country!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Country!");
         } else {
             Supplier supplierModel = new Supplier(0, supName, supContact, supEmail, supPhone, supAddress, supCountry);
             addSupplier(supplierModel);
@@ -314,17 +313,17 @@ public class SupplierController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Supplier Updated Successfully!");
+                Notify.showNotification("Success", "Supplier Updated Successfully!");
                 loadSupplierTable();
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -332,7 +331,7 @@ public class SupplierController implements Initializable {
     @FXML
     void clickSupplierUpdateBtn(ActionEvent event) {
         if(selectedSupplier == null){
-            showErrorNotification("Error", "Please select a valid supplier.");
+            Notify.showErrorNotification("Error", "Please select a valid supplier.");
             return;
         }
         
@@ -345,17 +344,17 @@ public class SupplierController implements Initializable {
         String supCountry = supplierCountryText.getText().trim();
 
         if (!supName.matches(SUPPLIER_NAME_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Name!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Name!");
         } else if (!supContact.matches(SUPPLIER_CONTACT_REGEX)) {
-            showErrorNotification("Error", "Invalid Contact Person Name!");
+            Notify.showErrorNotification("Error", "Invalid Contact Person Name!");
         } else if (!supPhone.matches(SUPPLIER_PHONE_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Phone!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Phone!");
         } else if (!supEmail.matches(SUPPLIER_EMAIL_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Email!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Email!");
         } else if (!supAddress.matches(SUPPLIER_ADDRESS_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Address!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Address!");
         } else if (!supCountry.matches(SUPPLIER_COUNTRY_REGEX)) {
-            showErrorNotification("Error", "Invalid Supplier Country!");
+            Notify.showErrorNotification("Error", "Invalid Supplier Country!");
         } else {
             Supplier supplierModel = new Supplier(supId, supName, supContact, supEmail, supPhone, supAddress, supCountry);
             updateSupplier(supplierModel);
@@ -380,16 +379,16 @@ public class SupplierController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Supplier Deleted Successfully!");
+                Notify.showNotification("Success", "Supplier Deleted Successfully!");
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -397,14 +396,14 @@ public class SupplierController implements Initializable {
     @FXML
     void clickSupplierDeleteBtn(ActionEvent event) {
         if(selectedSupplier == null){
-            showErrorNotification("Error", "Please select a valid supplier.");
+            Notify.showErrorNotification("Error", "Please select a valid supplier.");
             return;
         }
         
         String supID = selectedSupplier.getId();
 
         if (!supID.matches(SUPPLIER_ID_REGEX)) {
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         } else {
             deleteSupplier(supID);
             cleanFields();
@@ -490,7 +489,7 @@ public class SupplierController implements Initializable {
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error","Something went wrong!");
+            Notify.showErrorNotification("Error","Something went wrong!");
         }
 
         return supList;
@@ -525,22 +524,5 @@ public class SupplierController implements Initializable {
         if(selectedSupplier != null){
             selectedSupplier = null;
         };
-    }
-    
-    public static void showErrorNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showError();
-    }
-    
-    public static void showNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);        
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showInformation();
-    }
-   
+    }           
 }

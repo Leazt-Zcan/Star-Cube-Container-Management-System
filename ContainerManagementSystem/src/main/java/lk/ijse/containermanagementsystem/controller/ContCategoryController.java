@@ -14,7 +14,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
@@ -23,12 +22,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import lk.ijse.containermanagementsystem.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.ContainerCategory;
 import lk.ijse.containermanagementsystem.model.enums.ContainerSize;
 import lk.ijse.containermanagementsystem.model.enums.ContainerType;
 import lk.ijse.containermanagementsystem.model.table.ContCategoryTbl;
-import org.controlsfx.control.Notifications;
 
 public class ContCategoryController implements Initializable {
     
@@ -139,7 +138,7 @@ public class ContCategoryController implements Initializable {
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
         } else if (search.isEmpty()) {
@@ -174,17 +173,17 @@ public class ContCategoryController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Container Category Saved Successfully!");
+                Notify.showNotification("Success", "Container Category Saved Successfully!");
                 loadCategoryTable();
             } else {
-                showErrorNotification("Error", "Something went wrong!");
+                Notify.showErrorNotification("Error", "Something went wrong!");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong!");
+            Notify.showErrorNotification("Error", "Something went wrong!");
         }
 
     }
@@ -203,17 +202,17 @@ public class ContCategoryController implements Initializable {
             catDesc = descriptionText.getText().trim();
         }catch(Exception e){
             e.printStackTrace();
-            showErrorNotification("Error", "Size and Type must be selected!");
+            Notify.showErrorNotification("Error", "Size and Type must be selected!");
         }
 
         if(catName.isEmpty() || catName == null){
-            showErrorNotification("Error", "Category Name cannot be empty!");
+            Notify.showErrorNotification("Error", "Category Name cannot be empty!");
         } else if(catSize == 0) {
-            showErrorNotification("Error", "Please select a size!");
+            Notify.showErrorNotification("Error", "Please select a size!");
         } else if(catType == null){
-            showErrorNotification("Error", "Please select a type!");
+            Notify.showErrorNotification("Error", "Please select a type!");
         } else if(catDesc.isEmpty() || catDesc == null){
-            showErrorNotification("Error", "Description cannot be empty!");
+            Notify.showErrorNotification("Error", "Description cannot be empty!");
         } else {
             ContainerCategory categoryModel = new ContainerCategory(
                     0, catName, catSize, catType, catDesc
@@ -245,17 +244,17 @@ public class ContCategoryController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Category Updated Successfully!");
+                Notify.showNotification("Success", "Category Updated Successfully!");
                 loadCategoryTable();
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -264,7 +263,7 @@ public class ContCategoryController implements Initializable {
     void clickCategoryUpdateBtn(ActionEvent event) {
         
         if(selectedCategory == null){
-            showErrorNotification("Error", "Please select a valid category.");
+            Notify.showErrorNotification("Error", "Please select a valid category.");
             return;
         }
         
@@ -281,19 +280,19 @@ public class ContCategoryController implements Initializable {
             catDesc = descriptionText.getText().trim();
         } catch (Exception e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Size and Type must be selected!");
+            Notify.showErrorNotification("Error", "Size and Type must be selected!");
         }
 
         if(id == 0){
-            showErrorNotification("Error", "Invalid Category!");
+            Notify.showErrorNotification("Error", "Invalid Category!");
         } else if (catName.isEmpty() || catName == null) {
-            showErrorNotification("Error", "Category Name cannot be empty!");
+            Notify.showErrorNotification("Error", "Category Name cannot be empty!");
         } else if (catSize == 0) {
-            showErrorNotification("Error", "Please select a size!");
+            Notify.showErrorNotification("Error", "Please select a size!");
         } else if (catType == null) {
-            showErrorNotification("Error", "Please select a type!");
+            Notify.showErrorNotification("Error", "Please select a type!");
         } else if (catDesc.isEmpty() || catDesc == null) {
-            showErrorNotification("Error", "Description cannot be empty!");
+            Notify.showErrorNotification("Error", "Description cannot be empty!");
         } else {
             ContainerCategory categoryModel = new ContainerCategory(
                     id, catName, catSize, catType, catDesc
@@ -320,16 +319,16 @@ public class ContCategoryController implements Initializable {
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Category Deleted Successfully!");
+                Notify.showNotification("Success", "Category Deleted Successfully!");
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -337,7 +336,7 @@ public class ContCategoryController implements Initializable {
     @FXML
     void clickCategoryDeleteBtn(ActionEvent event) {
         if (selectedCategory == null) {
-            showErrorNotification("Error", "Please select a valid supplier.");
+            Notify.showErrorNotification("Error", "Please select a valid supplier.");
             return;
         }
 
@@ -419,7 +418,7 @@ public class ContCategoryController implements Initializable {
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong!");
+            Notify.showErrorNotification("Error", "Something went wrong!");
         }
 
         return catList;
@@ -463,21 +462,4 @@ public class ContCategoryController implements Initializable {
         sizeComboBox.getSelectionModel().clearSelection();
     }
     
-    
-    
-    public static void showErrorNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showError();
-    }
-    
-    public static void showNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);        
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showInformation();
-    }
 }

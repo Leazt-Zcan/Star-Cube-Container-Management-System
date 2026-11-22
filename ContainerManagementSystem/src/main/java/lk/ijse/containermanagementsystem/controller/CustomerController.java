@@ -14,7 +14,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -22,10 +21,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import lk.ijse.containermanagementsystem.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Customer;
 import lk.ijse.containermanagementsystem.model.table.CustomerTbl;
-import org.controlsfx.control.Notifications;
 
 public class CustomerController implements Initializable{
 
@@ -166,17 +165,17 @@ public class CustomerController implements Initializable{
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Customer Saved Successfully!");
+                Notify.showNotification("Success", "Customer Saved Successfully!");
                 loadCustomerTable();
             } else {
-                showErrorNotification("Error", "Something went wrong!");
+                Notify.showErrorNotification("Error", "Something went wrong!");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong!");
+            Notify.showErrorNotification("Error", "Something went wrong!");
         }
 
     }
@@ -191,17 +190,17 @@ public class CustomerController implements Initializable{
         String cusCountry = customerCountryText.getText().trim();
 
         if (!cusName.matches(CUSTOMER_NAME_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Name!");
+            Notify.showErrorNotification("Error", "Invalid Customer Name!");
         } else if (!cusCompany.matches(CUSTOMER_COMPANY_REGEX)) {
-            showErrorNotification("Error", "Invalid Company Name!");
+            Notify.showErrorNotification("Error", "Invalid Company Name!");
         } else if (!cusPhone.matches(CUSTOMER_PHONE_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Phone!");
+            Notify.showErrorNotification("Error", "Invalid Customer Phone!");
         } else if (!cusEmail.matches(CUSTOMER_EMAIL_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Email!");
+            Notify.showErrorNotification("Error", "Invalid Customer Email!");
         } else if (!cusAddress.matches(CUSTOMER_ADDRESS_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Address!");
+            Notify.showErrorNotification("Error", "Invalid Customer Address!");
         } else if (!cusCountry.matches(CUSTOMER_COUNTRY_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Country!");
+            Notify.showErrorNotification("Error", "Invalid Customer Country!");
         } else {
             Customer customerModel = new Customer(0, cusName, cusCompany, cusEmail, cusPhone, cusAddress, cusCountry);
             addCustomer(customerModel);
@@ -233,17 +232,17 @@ public class CustomerController implements Initializable{
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Customer Updated Successfully!");
+                Notify.showNotification("Success", "Customer Updated Successfully!");
                 loadCustomerTable();
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -251,7 +250,7 @@ public class CustomerController implements Initializable{
     @FXML
     void clickCustomerUpdateBtn(ActionEvent event) {
         if (selectedCustomer == null) {
-            showErrorNotification("Error", "Please select a valid customer.");
+            Notify.showErrorNotification("Error", "Please select a valid customer.");
             return;
         }
         
@@ -264,17 +263,17 @@ public class CustomerController implements Initializable{
         String cusCountry = customerCountryText.getText().trim();
 
         if (!cusName.matches(CUSTOMER_NAME_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Name!");
+            Notify.showErrorNotification("Error", "Invalid Customer Name!");
         } else if (!cusCompany.matches(CUSTOMER_COMPANY_REGEX)) {
-            showErrorNotification("Error", "Invalid Company Name!");
+            Notify.showErrorNotification("Error", "Invalid Company Name!");
         } else if (!cusPhone.matches(CUSTOMER_PHONE_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Phone!");
+            Notify.showErrorNotification("Error", "Invalid Customer Phone!");
         } else if (!cusEmail.matches(CUSTOMER_EMAIL_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Email!");
+            Notify.showErrorNotification("Error", "Invalid Customer Email!");
         } else if (!cusAddress.matches(CUSTOMER_ADDRESS_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Address!");
+            Notify.showErrorNotification("Error", "Invalid Customer Address!");
         } else if (!cusCountry.matches(CUSTOMER_COUNTRY_REGEX)) {
-            showErrorNotification("Error", "Invalid Customer Country!");
+            Notify.showErrorNotification("Error", "Invalid Customer Country!");
         } else {
             Customer customerModel = new Customer(cusId, cusName, cusCompany, cusEmail, cusPhone, cusAddress, cusCountry);
             updateCustomer(customerModel);
@@ -298,16 +297,16 @@ public class CustomerController implements Initializable{
             int result = pstmt.executeUpdate();
 
             if (result > 0) {
-                showNotification("Success", "Customer Deleted Successfully!");
+                Notify.showNotification("Success", "Customer Deleted Successfully!");
             } else {
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
 
             pstmt.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
     }
@@ -315,14 +314,14 @@ public class CustomerController implements Initializable{
     @FXML
     void clickCustomerDeleteBtn(ActionEvent event) {
         if (selectedCustomer == null) {
-            showErrorNotification("Error", "Please select a valid customer.");
+            Notify.showErrorNotification("Error", "Please select a valid customer.");
             return;
         }
         
         String cusID = selectedCustomer.getId();
 
         if (!cusID.matches(CUSTOMER_ID_REGEX)) {
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         } else {
             deleteCustomer(cusID);
             cleanFields();
@@ -372,7 +371,7 @@ public class CustomerController implements Initializable{
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
             
         } else if (search.matches(CUSTOMER_NAME_REGEX)) {
@@ -410,7 +409,7 @@ public class CustomerController implements Initializable{
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                showErrorNotification("Error", "Something went wrong");
+                Notify.showErrorNotification("Error", "Something went wrong");
             }
         } else if (search.isEmpty()) {
             loadCustomerTable();
@@ -518,7 +517,7 @@ public class CustomerController implements Initializable{
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showErrorNotification("Error", "Something went wrong");
+            Notify.showErrorNotification("Error", "Something went wrong");
         }
 
         return cusList;
@@ -536,19 +535,5 @@ public class CustomerController implements Initializable{
         customerCountryText.setText(selectedCustomer.getCountry());
     }
     
-    public static void showErrorNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showError();
-    }
     
-    public static void showNotification(String title, String text) {
-        Notifications notificationTest = Notifications.create();
-        notificationTest.position(Pos.BASELINE_RIGHT);        
-        notificationTest.title(title);
-        notificationTest.text(text);
-        notificationTest.showInformation();
-    }
 }
