@@ -98,7 +98,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="capacityText" prefHeight="50.0" styleClass="custom-textfield">
+                              <TextField fx:id="capacityText" disable="true" editable="false" prefHeight="50.0" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
@@ -110,7 +110,7 @@
                         </VBox>
                         <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
                            <children>
-                              <Label text="Status" textFill="WHITE">
+                              <Label text="Status " textFill="WHITE">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
@@ -127,7 +127,7 @@
                   </HBox>
                </children>
             </VBox>
-            <VBox prefHeight="320.0" prefWidth="100.0">
+            <VBox prefHeight="350.0" prefWidth="100.0">
                <children>
                   <HBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: none;">
                      <children>
@@ -157,7 +157,7 @@
                         </HBox>
                         <VBox prefHeight="100.0" prefWidth="800.0">
                            <children>
-                              <TextField fx:id="searchLocationText" onKeyTyped="#typeGetSearchLocation" prefHeight="50.0" promptText="Search by zone/ block" styleClass="custom-textfield">
+                              <TextField fx:id="searchLocationText" onKeyTyped="#typeGetSearchLocation" prefHeight="50.0" promptText="Search by block code" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="20.0" />
                                  </font>
@@ -169,19 +169,19 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <TableView fx:id="locationTable" prefHeight="240.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="locationTable" onMouseClicked="#clickGetLocationInfo" prefHeight="270.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
                       <TableColumn fx:id="colId" prefWidth="89.66666412353516" text="ID" />
                         <TableColumn fx:id="colBlockCode" minWidth="0.0" prefWidth="302.66668701171875" text="Block Code" />
                       <TableColumn fx:id="colZone" prefWidth="286.3333435058594" text="Zone" />
                         <TableColumn fx:id="colSlot" prefWidth="270.6666259765625" text="Slot" />
                         <TableColumn fx:id="colCapacity" prefWidth="285.3333740234375" text="Capacity" />
-                        <TableColumn fx:id="colStatus" prefWidth="321.3333740234375" text="Status" />
+                        <TableColumn fx:id="colStatus" prefWidth="281.0" text="Status" />
                     </columns>
                   </TableView>
                </children>
             </VBox>
-            <VBox prefHeight="270.0" prefWidth="100.0" styleClass="divide-box">
+            <VBox prefHeight="240.0" prefWidth="100.0" styleClass="divide-box">
                <VBox.margin>
                   <Insets top="30.0" />
                </VBox.margin>

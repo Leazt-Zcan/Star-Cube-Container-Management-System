@@ -2,11 +2,18 @@ package lk.ijse.containermanagementsystem.controller;
 
 import java.net.URL;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
@@ -14,14 +21,19 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import lk.ijse.containermanagementsystem.Notify;
+import lk.ijse.containermanagementsystem.db.DBConnection;
+import lk.ijse.containermanagementsystem.model.YardLocation;
 import lk.ijse.containermanagementsystem.model.enums.YardSlotStatus;
 import lk.ijse.containermanagementsystem.model.table.LocationTbl;
-import org.controlsfx.control.Notifications;
 
 public class YardController implements Initializable {
     
     LocationTbl selectedLocation = null;
     Connection conn;
+    
+    private final String ZONE_REGEX = "^[A-Z]$";
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -30,9 +42,13 @@ public class YardController implements Initializable {
         colSlot.setCellValueFactory(new PropertyValueFactory<>("slot"));
         colBlockCode.setCellValueFactory(new PropertyValueFactory<>("blockCode"));
         colZone.setCellValueFactory(new PropertyValueFactory<>("zone"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         
         blockStatusBox.getItems().addAll(YardSlotStatus.values());
         blockStatusBox.getSelectionModel().select(YardSlotStatus.FREE);
+        capacityText.setText("1");
+        
+        loadLocationTable();
     }
     
     //========================= Location Table =========================
@@ -90,35 +106,337 @@ public class YardController implements Initializable {
 
     //========================= Add Location =========================
     
+    public void addLocation(YardLocation yard){
+        selectedLocation = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "INSERT INTO "
+                    + "yard_locations(yard_zone, block_code, slot_no, capacity, status) "
+                    + "VALUES(?,?,?,?,?)";
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, yard.getYardZone());
+            pstmt.setString(2, yard.getBlockCode());
+            pstmt.setInt(3, yard.getSlotNo());
+            pstmt.setInt(4, yard.getCapacity());
+            pstmt.setString(5, yard.getStatus());
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+                Notify.showNotification("Success", "Yard Location Saved Successfully!");
+                loadLocationTable();
+            } else {
+                Notify.showErrorNotification("Error", "Something went wrong!");
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+    }
+    
     @FXML
     void clickAddLocationBtn(ActionEvent event) {
+        String yardZone = null;
+        String yardBlock = null;
+        int yardSlot = 0;
+        int yardCap = 0;
+        String yardStatus = null;
 
+        try {
+            yardZone = zoneText.getText();
+            yardBlock = blockCodeText.getText();
+            yardSlot = Integer.parseInt(slotNoText.getText());
+            yardCap = Integer.parseInt(capacityText.getText());
+            yardStatus = blockStatusBox.getSelectionModel().getSelectedItem().getName();
+        } catch (Exception e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+        if (!yardZone.matches(ZONE_REGEX) || yardZone == null) {
+            Notify.showErrorNotification("Error", "Invalid Zone name!");
+        } else if (yardBlock.isEmpty() || yardBlock == null) {
+            Notify.showErrorNotification("Error", "Invalid Block Code!");
+        } else if (yardStatus == null) {
+            Notify.showErrorNotification("Error", "Please select Status!");
+        } else if (yardSlot > 100 || yardSlot < 1) {
+            Notify.showErrorNotification("Error", "Invalid Slot number");
+        } else if (yardCap > 3 || yardCap < 1) {
+            Notify.showErrorNotification("Error", "Invalid Capacity!");
+        } else {
+            YardLocation locationModel = new YardLocation(
+                    0, yardZone, yardBlock, yardSlot, yardCap, yardStatus
+            );
+            addLocation(locationModel);
+            cleanFields();
+        }
     }
     
     //========================= Update Location =========================
 
+    public void updateLocation(YardLocation yard){
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "UPDATE yard_locations SET  "
+                    + "yard_zone=? , block_code=?, slot_no=?, capacity=? "
+                    + "WHERE location_id=?";
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, yard.getYardZone());
+            pstmt.setString(2, yard.getBlockCode());
+            pstmt.setInt(3, yard.getSlotNo());
+            pstmt.setInt(4, yard.getCapacity());
+            pstmt.setInt(5, yard.getLocationId());
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+                Notify.showNotification("Success", "Yard Location Updated Successfully!");
+                loadLocationTable();
+            } else {
+                Notify.showErrorNotification("Error", "Something went wrong!");
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+    }
+    
     @FXML
     void clickUpdateLocationBtn(ActionEvent event) {
+        if (selectedLocation == null) {
+            Notify.showErrorNotification("Error", "Please select a valid location.");
+            return;
+        }
+        
+        int yardId = Integer.parseInt(selectedLocation.getId());
+        String yardZone = null;
+        String yardBlock = null;
+        int yardSlot = 0;
+        int yardCap = 0;
+        String yardStatus = null;
 
+        try {
+            yardZone = zoneText.getText();
+            yardBlock = blockCodeText.getText();
+            yardSlot = Integer.parseInt(slotNoText.getText());
+            yardCap = Integer.parseInt(capacityText.getText());
+            yardStatus = blockStatusBox.getSelectionModel().getSelectedItem().getName();
+        } catch (Exception e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+            return;
+        }
+
+        if (!yardZone.matches(ZONE_REGEX) || yardZone == null) {
+            Notify.showErrorNotification("Error", "Invalid Zone name!");
+        } else if (yardBlock.isEmpty() || yardBlock == null) {
+            Notify.showErrorNotification("Error", "Invalid Block Code!");
+        } else if (yardStatus == null) {
+            Notify.showErrorNotification("Error", "Please select Status!");
+        } else if (yardSlot > 100 || yardSlot < 1) {
+            Notify.showErrorNotification("Error", "Invalid Slot number");
+        } else if (yardCap > 3 || yardCap < 1) {
+            Notify.showErrorNotification("Error", "Invalid Capacity!");
+        } else {
+            YardLocation locationModel = new YardLocation(
+                    yardId, yardZone, yardBlock, yardSlot, yardCap, yardStatus
+            );
+            updateLocation(locationModel);
+            cleanFields();
+        }
     }
     
     //========================= Delete Location =========================
 
+    public void deleteSupplier(String id) {
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "DELETE FROM yard_locations WHERE location_id=?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, id);
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+                Notify.showNotification("Success", "Location Deleted Successfully!");
+            } else {
+                Notify.showErrorNotification("Error", "Something went wrong");
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong");
+        }
+
+    }
+    
     @FXML
     void clickDeleteLocationBtn(ActionEvent event) {
+        if (selectedLocation == null) {
+            Notify.showErrorNotification("Error", "Please select a valid location.");
+            return;
+        }
 
+        String locID = selectedLocation.getId();
+
+        deleteSupplier(locID);
+        cleanFields();
+        selectedLocation= null;
+        loadLocationTable();
     }
     
     //========================= Search Location Table =========================
 
+    public void searchLocation(){
+        List<YardLocation> locList = new ArrayList<YardLocation>();
+        String search = searchLocationText.getText();
+
+        if (!search.isEmpty()) {
+            try {
+
+                conn = DBConnection.getInstance().getConnection();
+
+                String query = "SELECT * FROM yard_locations WHERE block_code LIKE ?";
+
+                PreparedStatement pstmt = conn.prepareStatement(query);
+
+                pstmt.setString(1, "%" + search + "%");
+
+                ResultSet result = pstmt.executeQuery();
+
+                while (result.next()) {
+
+                    int id = result.getInt("location_id");
+                    String zone = result.getString("yard_zone");
+                    String block = result.getString("block_code");
+                    int slot = result.getInt("slot_no");
+                    int cap = result.getInt("capacity");
+                    String status = result.getString("status");
+
+                    YardLocation cat = new YardLocation(
+                            id, zone, block, slot, cap, status
+                    );
+                    locList.add(cat);
+                }
+
+                loadSpecificLocationTable(locList);
+
+                pstmt.close();
+
+            } catch (SQLException e) {
+                e.printStackTrace();
+                Notify.showErrorNotification("Error", "Something went wrong");
+            }
+
+        } else if (search.isEmpty()) {
+            loadLocationTable();
+        }
+    }
+    
     @FXML
     void typeGetSearchLocation(KeyEvent event) {
-
+        searchLocation();
     }
     
     //========================= Load Location Table =========================
 
+    public void loadSpecificLocationTable(List<YardLocation> locList){
+        List<LocationTbl> locTblList = new ArrayList<LocationTbl>();
 
+        for (YardLocation l : locList) {
+            LocationTbl locTbl = new LocationTbl(
+                    String.valueOf(l.getLocationId()),
+                    l.getBlockCode(),
+                    l.getYardZone(),
+                    String.valueOf(l.getSlotNo()),
+                    String.valueOf(l.getCapacity()),
+                    l.getStatus()
+            );
+            locTblList.add(locTbl);
+        }
+
+        ObservableList<LocationTbl> obList = FXCollections.observableArrayList(locTblList);
+        locationTable.setItems(obList);
+    }
+    
+    private void loadLocationTable() {
+        List<YardLocation> locList = getAllLocations();
+
+        List<LocationTbl> locTblList = new ArrayList<LocationTbl>();
+
+        for (YardLocation l : locList) {
+            LocationTbl locTbl = new LocationTbl(
+                    String.valueOf(l.getLocationId()),
+                    l.getBlockCode(),
+                    l.getYardZone(),
+                    String.valueOf(l.getSlotNo()),
+                    String.valueOf(l.getCapacity()),
+                    l.getStatus()
+            );
+            locTblList.add(locTbl);
+        }
+
+        ObservableList<LocationTbl> obList = FXCollections.observableArrayList(locTblList);
+        locationTable.setItems(obList);
+    }
+
+    public List<YardLocation> getAllLocations() {
+
+        List<YardLocation> locList = new ArrayList<YardLocation>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM yard_locations";
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int id = Integer.parseInt(result.getString("location_id"));
+                String zone = result.getString("yard_zone");
+                String block = result.getString("block_code");
+                int slot = Integer.parseInt(result.getString("slot_no"));
+                int capacity = Integer.parseInt(result.getString("capacity"));
+                String status = result.getString("status");
+                
+                YardLocation loc = new YardLocation(
+                        id, zone, block, slot, capacity, status
+                );
+                locList.add(loc);
+            }
+
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+        return locList;
+
+    }
 
     @FXML
     void selectBlockStatusBox(ActionEvent event) {
@@ -129,15 +447,34 @@ public class YardController implements Initializable {
 
     @FXML
     void clickClearBtn(ActionEvent event) {
-        clearFeilds();
+        cleanFields();
     }
     
-    public void clearFeilds(){
+    public void cleanFields(){
         blockCodeText.setText("");
-        capacityText.setText("");
+        capacityText.setText("1");
         slotNoText.setText("");
         zoneText.setText("");
         blockStatusBox.getSelectionModel().select(YardSlotStatus.FREE);
+        blockStatusBox.setDisable(false);
+    }
+    
+    
+    @FXML
+    void clickGetLocationInfo(MouseEvent event) {
+        selectedLocation = locationTable.getSelectionModel().getSelectedItem();
+        blockCodeText.setText(selectedLocation.getBlockCode());
+        slotNoText.setText(selectedLocation.getSlot());
+        zoneText.setText(selectedLocation.getZone());
+        capacityText.setText("1");
+        
+        for (YardSlotStatus status : YardSlotStatus.values()) {
+            if(selectedLocation.getStatus().equals(status.getName())){
+                blockStatusBox.getSelectionModel().select(status);
+            }
+        }
+        
+        blockStatusBox.setDisable(true);
     }
         
 }
