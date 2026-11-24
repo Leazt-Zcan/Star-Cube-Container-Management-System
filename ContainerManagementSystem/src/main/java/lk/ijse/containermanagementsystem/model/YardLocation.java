@@ -70,7 +70,7 @@ public class YardLocation {
 
     @Override
     public String toString() {
-        return "YardLocation{" + "locationId=" + locationId + ", yardZone=" + yardZone + ", blockCode=" + blockCode + ", slotNo=" + slotNo + ", capacity=" + capacity + ", status=" + status + '}';
+        return getBlockCode(); 
     }
     
     

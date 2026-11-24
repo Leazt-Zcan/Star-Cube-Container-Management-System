@@ -60,7 +60,7 @@ public class ContainerCategory {
 
     @Override
     public String toString() {
-        return "ContainerCategory{" + "categoryId=" + categoryId + ", categoryName=" + categoryName + ", sizeFt=" + sizeFt + ", containerType=" + containerType + ", description=" + description + '}';
+        return getCategoryName();
     }
     
     

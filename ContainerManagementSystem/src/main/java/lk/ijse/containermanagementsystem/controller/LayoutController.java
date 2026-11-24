@@ -11,9 +11,13 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import lk.ijse.containermanagementsystem.ContainerManagementSystem;
+import lk.ijse.containermanagementsystem.model.User;
+import lk.ijse.containermanagementsystem.controller.LoginController;
 
 public class LayoutController implements Initializable{
 
+    User user;
+    
     @FXML
     private AnchorPane mainPane;
     
@@ -142,7 +146,7 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
+        user = LoginController.getUser();
         try{
             loadFxml("Dashboard");
         }catch (IOException e){

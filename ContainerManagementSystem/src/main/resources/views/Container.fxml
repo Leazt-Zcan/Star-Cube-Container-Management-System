@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -12,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.containermanagementsystem.controller.ContainerController">
    <children>
       <VBox prefHeight="900.0" prefWidth="1540.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
          <children>
@@ -42,7 +43,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                              <TextField fx:id="containerNoText" prefHeight="50.0" promptText="SCC12345678" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
@@ -59,14 +60,11 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
-                                 <font>
-                                    <Font name="Google Sans Regular" size="16.0" />
-                                 </font>
+                              <ComboBox fx:id="categoryComboBox" prefHeight="50.0" prefWidth="490.0" styleClass="custom-combobox">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </TextField>
+                              </ComboBox>
                            </children>
                         </VBox>
                         <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
@@ -76,14 +74,11 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
-                                 <font>
-                                    <Font name="Google Sans Regular" size="16.0" />
-                                 </font>
+                              <ComboBox fx:id="conditionComboBox" prefHeight="50.0" prefWidth="490.0" styleClass="custom-combobox">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </TextField>
+                              </ComboBox>
                            </children>
                         </VBox>
                      </children>
@@ -97,14 +92,11 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
-                                 <font>
-                                    <Font name="Google Sans Regular" size="16.0" />
-                                 </font>
+                              <ComboBox fx:id="locationComboBox" prefHeight="50.0" prefWidth="490.0" styleClass="custom-combobox">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </TextField>
+                              </ComboBox>
                            </children>
                         </VBox>
                         <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="490.0">
@@ -114,7 +106,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
+                              <TextField fx:id="priceText" prefHeight="50.0" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
@@ -131,42 +123,39 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="50.0" styleClass="custom-textfield">
-                                 <font>
-                                    <Font name="Google Sans Regular" size="16.0" />
-                                 </font>
+                              <ComboBox fx:id="statusComboBox" prefHeight="50.0" prefWidth="490.0" styleClass="custom-combobox">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </TextField>
+                              </ComboBox>
                            </children>
                         </VBox>
                      </children>
                   </HBox>
                </children>
             </VBox>
-            <VBox prefHeight="500.0" prefWidth="100.0">
+            <VBox prefHeight="610.0" prefWidth="100.0">
                <children>
                   <HBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: none;">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="740.0" spacing="20.0">
                            <children>
-                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Add" textFill="WHITE">
+                              <Button fx:id="containerAddBtn" mnemonicParsing="false" onAction="#clickContainerAddBtn" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Add" textFill="WHITE">
                                  <font>
                                     <Font name="Google Sans Bold" size="20.0" />
                                  </font>
                               </Button>
-                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Update" textFill="WHITE">
+                              <Button fx:id="containerUpdateBtn" mnemonicParsing="false" onAction="#clickContainerUpdateBtn" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Update" textFill="WHITE">
                                  <font>
                                     <Font name="Google Sans Bold" size="20.0" />
                                  </font>
                               </Button>
-                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Delete" textFill="WHITE">
+                              <Button fx:id="containerDeleteBtn" mnemonicParsing="false" onAction="#clickContainerDeleteBtn" prefHeight="50.0" prefWidth="100.0" styleClass="highlight-button" text="Delete" textFill="WHITE">
                                  <font>
                                     <Font name="Google Sans Bold" size="20.0" />
                                  </font>
                               </Button>
-                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" styleClass="nonhighlight-button" text="Clear" textFill="WHITE">
+                              <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clickClearBtn" prefHeight="50.0" prefWidth="100.0" styleClass="nonhighlight-button" text="Clear" textFill="WHITE">
                                  <font>
                                     <Font name="Google Sans Bold" size="20.0" />
                                  </font>
@@ -175,7 +164,7 @@
                         </HBox>
                         <VBox prefHeight="100.0" prefWidth="800.0">
                            <children>
-                              <TextField prefHeight="50.0" promptText="Search by container no" styleClass="custom-textfield">
+                              <TextField fx:id="searchContainerText" onKeyTyped="#typeGetContainerInfo" prefHeight="50.0" promptText="Search by container no" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="20.0" />
                                  </font>
@@ -187,15 +176,15 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <TableView prefHeight="420.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="containerTable" onMouseClicked="#clickGetContainerInfo" prefHeight="530.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
-                      <TableColumn prefWidth="63.0" text="ID" />
-                      <TableColumn prefWidth="269.0" text="Container No" />
-                        <TableColumn minWidth="0.0" prefWidth="216.0" text="Category" />
-                        <TableColumn prefWidth="266.6666259765625" text="Condition" />
-                        <TableColumn prefWidth="236.0" text="Location" />
-                        <TableColumn prefWidth="246.0" text="Status" />
-                        <TableColumn prefWidth="245.0" text="Price" />
+                      <TableColumn fx:id="colId" prefWidth="63.0" text="ID" />
+                      <TableColumn fx:id="colNo" prefWidth="269.0" text="Container No" />
+                        <TableColumn fx:id="colCategory" minWidth="0.0" prefWidth="221.33331298828125" text="Category" />
+                        <TableColumn fx:id="colCondition" prefWidth="261.66668701171875" text="Condition" />
+                        <TableColumn fx:id="colLocation" prefWidth="236.0" text="Location" />
+                        <TableColumn fx:id="colStatus" prefWidth="246.0" text="Status" />
+                        <TableColumn fx:id="colPrice" prefWidth="222.3333740234375" text="Price" />
                     </columns>
                      <VBox.margin>
                         <Insets top="-1.0" />

@@ -4,17 +4,17 @@ public class Container {
     private int containerId;
     private String containerNo;
     private int categoryId;
-    private int locationId;
+    private Integer locationId;
     private Integer poId;
     private String conditionGrade;
     private String status;
     private double purchaseCost;
     private double sellingPrice;
-
+    
     public Container() {
     }
 
-    public Container(int containerId, String containerNo, int categoryId, int locationId, Integer poId, String conditionGrade, String status, double purchaseCost, double sellingPrice) {
+    public Container(int containerId, String containerNo, int categoryId, Integer locationId, Integer poId, String conditionGrade, String status, double purchaseCost, double sellingPrice) {
         this.containerId = containerId;
         this.containerNo = containerNo;
         this.categoryId = categoryId;
@@ -50,11 +50,11 @@ public class Container {
         this.categoryId = categoryId;
     }
 
-    public int getLocationId() {
+    public Integer getLocationId() {
         return locationId;
     }
 
-    public void setLocationId(int locationId) {
+    public void setLocationId(Integer locationId) {
         this.locationId = locationId;
     }
 

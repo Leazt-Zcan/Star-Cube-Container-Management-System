@@ -10,9 +10,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import lk.ijse.containermanagementsystem.ContainerManagementSystem;
+import lk.ijse.containermanagementsystem.model.User;
 
 public class LoginController implements Initializable{
 
+    public static User loggedUser = null;
+    
+    public static User getUser(){
+        return loggedUser;
+    }
+    
     @FXML
     private Button btnLogin;
 
@@ -27,7 +34,8 @@ public class LoginController implements Initializable{
     
     @FXML
     void clickBtnLogin(ActionEvent event) throws IOException{
-        ContainerManagementSystem.getScene().setRoot(ContainerManagementSystem.fxmlLoader("Layout"));        
+        ContainerManagementSystem.getScene().setRoot(ContainerManagementSystem.fxmlLoader("Layout")); 
+        
     }
     
     @FXML
