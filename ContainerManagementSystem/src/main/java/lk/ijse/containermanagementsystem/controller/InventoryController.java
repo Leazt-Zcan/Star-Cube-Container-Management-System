@@ -18,7 +18,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import lk.ijse.containermanagementsystem.Notify;
+import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.InventoryStock;
 import lk.ijse.containermanagementsystem.model.table.StockTbl;

@@ -95,16 +95,13 @@
                         </Text>
                         <TableView prefHeight="300.0" prefWidth="200.0" styleClass="custom-table">
                           <columns>
-                            <TableColumn prefWidth="223.6666717529297" text="Date" />
-                            <TableColumn prefWidth="307.3333282470703" text="Container No" />
-                              <TableColumn prefWidth="356.6666564941406" text="Movement" />
-                              <TableColumn minWidth="0.0" prefWidth="138.6666259765625" text="From" />
-                              <TableColumn prefWidth="133.3333740234375" text="To" />
-                              <TableColumn prefWidth="180.3333740234375" text="By" />
+                            <TableColumn prefWidth="320.0" text="Date" />
+                            <TableColumn prefWidth="320.0" text="Container No" />
+                              <TableColumn prefWidth="242.0" text="Movement" />
+                              <TableColumn minWidth="0.0" prefWidth="150.0" text="From" />
+                              <TableColumn prefWidth="150.0" text="To" />
+                              <TableColumn prefWidth="276.0" text="By" />
                           </columns>
-                           <columnResizePolicy>
-                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                           </columnResizePolicy>
                         </TableView>
                      </children>
                      <padding>

@@ -19,7 +19,7 @@
                <children>
                   <VBox prefHeight="100.0" prefWidth="800.0">
                      <children>
-                        <Label prefHeight="45.0" prefWidth="800.0" text="Welcome, [username]!" textFill="WHITE">
+                        <Label fx:id="welcomeLabel" prefHeight="45.0" prefWidth="800.0" text="Welcome, [username]!" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="40.0" />
                            </font>

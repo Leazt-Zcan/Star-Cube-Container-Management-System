@@ -22,8 +22,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import lk.ijse.containermanagementsystem.Notify;
+import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
+import lk.ijse.containermanagementsystem.model.Container;
 import lk.ijse.containermanagementsystem.model.YardLocation;
 import lk.ijse.containermanagementsystem.model.enums.YardSlotStatus;
 import lk.ijse.containermanagementsystem.model.table.LocationTbl;
@@ -49,6 +50,9 @@ public class YardController implements Initializable {
         capacityText.setText("1");
         
         loadLocationTable();
+        loadContainerComboBox();
+        loadFromLocationComboBox();
+        loadToLocationComboBox();
     }
     
     //========================= Location Table =========================
@@ -100,6 +104,9 @@ public class YardController implements Initializable {
 
     @FXML
     private Button updateLocationBtn;
+    
+    @FXML
+    private Button moveBtn;
 
     @FXML
     private TextField zoneText;
@@ -129,6 +136,8 @@ public class YardController implements Initializable {
             if (result > 0) {
                 Notify.showNotification("Success", "Yard Location Saved Successfully!");
                 loadLocationTable();
+                loadFromLocationComboBox();
+                loadToLocationComboBox();
             } else {
                 Notify.showErrorNotification("Error", "Something went wrong!");
             }
@@ -202,6 +211,8 @@ public class YardController implements Initializable {
             if (result > 0) {
                 Notify.showNotification("Success", "Yard Location Updated Successfully!");
                 loadLocationTable();
+                loadFromLocationComboBox();
+                loadToLocationComboBox();
             } else {
                 Notify.showErrorNotification("Error", "Something went wrong!");
             }
@@ -276,6 +287,9 @@ public class YardController implements Initializable {
 
             if (result > 0) {
                 Notify.showNotification("Success", "Location Deleted Successfully!");
+                loadLocationTable();
+                loadFromLocationComboBox();
+                loadToLocationComboBox();
             } else {
                 Notify.showErrorNotification("Error", "Something went wrong");
             }
@@ -457,6 +471,9 @@ public class YardController implements Initializable {
         zoneText.setText("");
         blockStatusBox.getSelectionModel().select(YardSlotStatus.FREE);
         blockStatusBox.setDisable(false);
+        containerComboBox.getSelectionModel().clearSelection();
+        fromLocationComboBox.getSelectionModel().clearSelection();
+        toLocationComboBox.getSelectionModel().clearSelection();
     }
     
     
@@ -476,5 +493,184 @@ public class YardController implements Initializable {
         
         blockStatusBox.setDisable(true);
     }
+    
+    @FXML
+    void selectToLocation(ActionEvent event) {
+
+    }
+    
+    //========================= STOCK MOVEMENT HANDLING =========================
+    //========================= Load STOCK MOVEMENT Combo Boxes =========================
         
+    @FXML
+    private ComboBox<Container> containerComboBox;
+
+    @FXML
+    private ComboBox<YardLocation> fromLocationComboBox;
+
+    @FXML
+    private ComboBox<YardLocation> toLocationComboBox;
+    
+    private void loadFromLocationComboBox() {
+        List<YardLocation> locList = new ArrayList<YardLocation>();
+        ObservableList<YardLocation> locObList = FXCollections.observableArrayList();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM yard_locations WHERE status='Occupied' "
+                    + "ORDER BY block_code ASC";
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int id = Integer.parseInt(result.getString("location_id"));
+                String zone = result.getString("yard_zone");
+                String block = result.getString("block_code");
+                int slot = Integer.parseInt(result.getString("slot_no"));
+                int capacity = Integer.parseInt(result.getString("capacity"));
+                String status = result.getString("status");
+
+                YardLocation loc = new YardLocation(
+                        id, zone, block, slot, capacity, status
+                );
+                locList.add(loc);
+            }
+
+            locObList.addAll(locList);
+
+            fromLocationComboBox.setItems(locObList);
+
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("Something went wrong!");
+        }
+    }
+    
+    private void loadToLocationComboBox() {
+
+        List<YardLocation> locList = new ArrayList<YardLocation>();
+
+        ObservableList<YardLocation> locObList = FXCollections.observableArrayList();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM yard_locations WHERE status='Free' "
+                    + "ORDER BY block_code ASC";
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int id = Integer.parseInt(result.getString("location_id"));
+                String zone = result.getString("yard_zone");
+                String block = result.getString("block_code");
+                int slot = Integer.parseInt(result.getString("slot_no"));
+                int capacity = Integer.parseInt(result.getString("capacity"));
+                String status = result.getString("status");
+
+                YardLocation loc = new YardLocation(
+                        id, zone, block, slot, capacity, status
+                );
+                locList.add(loc);
+            }
+
+            locObList.addAll(locList);
+
+            toLocationComboBox.setItems(locObList);
+
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("Something went wrong!");
+        }
+    }
+    
+    public void loadContainerComboBox(){
+        
+        List<Container> contList = new ArrayList<Container>();
+        ObservableList<Container> obList = FXCollections.observableArrayList();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM containers WHERE location_id IS NOT NULL ORDER BY container_id ASC";
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int id = Integer.parseInt(result.getString("container_id"));
+                String no = result.getString("container_no");
+                int categoryId = Integer.parseInt(result.getString("category_id"));
+                int locationId = Integer.parseInt(result.getString("location_id"));
+                Integer poId = result.getInt("po_id");
+                String condition = result.getString("condition_grade");
+                String status = result.getString("status");
+                double purchaseCost = result.getDouble("purchase_cost");
+                double sellingPrice = result.getDouble("selling_price");
+
+                Container cont = new Container(
+                        id, no, categoryId, locationId, poId, condition, status, purchaseCost, sellingPrice
+                );
+                contList.add(cont);
+            }
+            
+            obList.addAll(contList);
+            
+            containerComboBox.setItems(obList);
+            
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+    }
+    
+    @FXML
+    void selectContainerComboBox(ActionEvent event) {
+        int id = containerComboBox.getSelectionModel().getSelectedItem().getLocationId();
+        for (YardLocation item : fromLocationComboBox.getItems()) {
+            if(item.getLocationId() == id){
+                fromLocationComboBox.getSelectionModel().select(item);
+                break;
+            }
+        }
+    }
+
+    @FXML
+    void selectFromLocation(ActionEvent event) {
+        int id = fromLocationComboBox.getSelectionModel().getSelectedItem().getLocationId();
+        for (Container item : containerComboBox.getItems()) {
+            if (item.getLocationId() == id) {
+                containerComboBox.getSelectionModel().select(item);
+                break;
+            }
+        }
+    }
+    
+    //========================= STOCK MOVING =========================    
+    
+    public void moveStock(){
+        
+    }
+    
+    @FXML
+    void clickMoveBtn(ActionEvent event) {
+
+    }
+    
 }

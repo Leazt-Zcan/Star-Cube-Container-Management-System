@@ -17,12 +17,16 @@ public class DashboardController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        welcomeLabel.setText("Welcome, " + LoginController.loginUser.getFullName()+"!");
         updateStockCount();
         updateLowCategoryCount();
     }
     
     @FXML
     private Label stockCountLabel;
+    
+    @FXML
+    private Label welcomeLabel;
     
     @FXML
     private Label lowCountText;

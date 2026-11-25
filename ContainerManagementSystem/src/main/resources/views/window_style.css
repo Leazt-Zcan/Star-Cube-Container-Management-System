@@ -201,26 +201,31 @@ custom-combobox :hover {
     -fx-border-width: 0;
 }
 
-.custom-table .scroll-bar:vertical,
-.custom-table .scroll-bar:horizontal {
+.scroll-bar:vertical {
+    -fx-pref-width: 12px;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
     -fx-background-color: none;
 }
 
-.custom-table .scroll-bar .thumb {
-    -fx-background-color: #3B3B3F;
+.scroll-bar .thumb {
+    -fx-background-color: #4B4B4F;
     -fx-background-radius: 10px;
+
 }
 
-.custom-table .scroll-bar .thumb:hover {
-    -fx-background-color: #1c1c1e;
+.scroll-bar .thumb:hover {
+    -fx-background-color: #6B6B6F;
 }
 
-.custom-table .scroll-bar .thumb:pressed {
-    -fx-background-color: #1c1c1e;
+.scroll-bar .thumb:pressed {
+    -fx-background-color: #6B6B6F;
 }
 
-.custom-table .scroll-bar .increment-button,
-.custom-table .scroll-bar .decrement-button {
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
     -fx-opacity: 0;
     -fx-padding: 0;
 }

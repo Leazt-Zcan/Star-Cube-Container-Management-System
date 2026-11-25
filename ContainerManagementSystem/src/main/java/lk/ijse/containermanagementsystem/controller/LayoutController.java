@@ -146,12 +146,11 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        user = LoginController.getUser();
         try{
             loadFxml("Dashboard");
         }catch (IOException e){
             e.printStackTrace();
-        }        
+        }
     }
     
     private void loadFxml (String fxml)throws IOException {

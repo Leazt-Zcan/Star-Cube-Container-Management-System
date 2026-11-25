@@ -100,7 +100,7 @@ public class Container {
 
     @Override
     public String toString() {
-        return "Container{" + "containerId=" + containerId + ", containerNo=" + containerNo + ", categoryId=" + categoryId + ", locationId=" + locationId + ", poId=" + poId + ", conditionGrade=" + conditionGrade + ", status=" + status + ", purchaseCost=" + purchaseCost + ", sellingPrice=" + sellingPrice + '}';
+        return containerId+" - "+containerNo;
     }
     
     

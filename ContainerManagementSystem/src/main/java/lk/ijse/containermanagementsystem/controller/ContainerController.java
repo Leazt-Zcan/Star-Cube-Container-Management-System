@@ -22,7 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import lk.ijse.containermanagementsystem.Notify;
+import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Container;
 import lk.ijse.containermanagementsystem.model.ContainerCategory;
@@ -347,7 +347,6 @@ public class ContainerController implements Initializable {
 
             if (result > 0) {
 
-                // Update inventory stock
                 if(!(oldContainer.getStatus().equals(cont.getStatus()))){
                     if (oldContainer.getStatus().equals(ContainerStatus.AVAILABLE.getName())) {
                         removeFromStock(
