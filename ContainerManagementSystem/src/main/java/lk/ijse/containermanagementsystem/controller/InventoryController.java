@@ -6,6 +6,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -21,6 +23,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.InventoryStock;
+import lk.ijse.containermanagementsystem.model.StockMovement;
+import lk.ijse.containermanagementsystem.model.table.MoveHistoryTbl;
 import lk.ijse.containermanagementsystem.model.table.StockTbl;
 
 public class InventoryController implements Initializable {
@@ -84,7 +88,13 @@ public class InventoryController implements Initializable {
             
         });
         
-        
+        colDateTime.setCellValueFactory(new PropertyValueFactory<>("dateTime"));
+        colContainerNo.setCellValueFactory(new PropertyValueFactory<>("containerNo"));
+        colMovement.setCellValueFactory(new PropertyValueFactory<>("movement"));
+        colFrom.setCellValueFactory(new PropertyValueFactory<>("from"));
+        colTo.setCellValueFactory(new PropertyValueFactory<>("to"));
+        colBy.setCellValueFactory(new PropertyValueFactory<>("by"));
+        loadMovementHistoryTable();
     }
 
     //========================= Stock Table =========================
@@ -198,5 +208,170 @@ public class InventoryController implements Initializable {
             return null;
         }
     }
+    
+    //========================= Movement History Table =========================
+    
+    @FXML
+    private TableView<MoveHistoryTbl> moveHistoryTable;
+    
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colContainerNo;
 
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colDateTime;
+
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colFrom;
+    
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colMovement;
+    
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colBy;
+    
+    @FXML
+    private TableColumn<MoveHistoryTbl, String> colTo;
+
+    public void loadMovementHistoryTable(){
+        List<StockMovement> moveList = getAllMovements();
+
+        List<MoveHistoryTbl> moveTblList = new ArrayList<MoveHistoryTbl>();
+
+        for (StockMovement m : moveList) {
+            MoveHistoryTbl moveTbl = new MoveHistoryTbl(
+                    m.getMovedAt().format(DateTimeFormatter.ofPattern("dd-MM-yyyy, HH:mm:ss")),
+                    getContainerNo(m.getContainerId()),
+                    m.getMovementType(),
+                    getBlockCode(m.getFromLocationId()),
+                    getBlockCode(m.getToLocationId()),
+                    getUsername(m.getUserId())
+            );
+            
+            moveTblList.add(moveTbl);
+        }
+
+        ObservableList<MoveHistoryTbl> obList = FXCollections.observableArrayList(moveTblList);
+        moveHistoryTable.setItems(obList);
+    }
+    
+    public List<StockMovement> getAllMovements(){
+        List<StockMovement> moveList = new ArrayList<StockMovement>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM stock_movements";
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int id = Integer.parseInt(result.getString("movement_id"));
+                int contId = Integer.parseInt(result.getString("container_id"));
+                Integer fromId = result.getInt("from_location_id");
+                Integer toId = result.getInt("to_location_id");
+                int userId = Integer.parseInt(result.getString("user_id"));
+                String movement = result.getString("movement_type");
+                LocalDateTime dateTime = result.getObject("moved_at", LocalDateTime.class);
+                StockMovement move = new StockMovement(
+                        id,
+                        contId,
+                        fromId,
+                        toId,
+                        userId,
+                        movement,
+                        dateTime
+                );
+                moveList.add(move);
+            }
+
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+        return moveList;
+    }
+    
+    public String getBlockCode(int id){
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT block_code FROM yard_locations "
+                    + "WHERE location_id = ?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, id);
+
+            ResultSet result = pstmt.executeQuery();
+
+            String locationName = null;
+            while (result.next()) {
+                locationName = result.getString("block_code");
+            }
+
+            pstmt.close();
+            return locationName;
+
+        } catch (SQLException e) {
+            return null;
+        }
+    }
+    
+    public String getUsername(int id) {
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT username FROM users "
+                    + "WHERE user_id = ?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, id);
+
+            ResultSet result = pstmt.executeQuery();
+
+            String username = null;
+            while (result.next()) {
+                username = result.getString("username");
+            }
+
+            pstmt.close();
+            return username;
+
+        } catch (SQLException e) {
+            return null;
+        }
+    }
+    
+    public String getContainerNo(int id){
+        try{
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT container_no FROM containers "
+                    + "WHERE container_id = ?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            
+            pstmt.setInt(1, id);
+
+            ResultSet result = pstmt.executeQuery();
+            
+            String contNo = null;
+            while (result.next()) {
+                contNo = result.getString("container_no");
+            }
+            
+            pstmt.close();
+            return contNo;
+            
+        } catch (SQLException e) {
+            return null;
+        }
+    }
 }

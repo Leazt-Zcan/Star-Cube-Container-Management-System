@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 public class StockMovement {
     private int movementId;
     private int containerId;
-    private int fromLocationId;
-    private int toLocationId;
+    private Integer fromLocationId;
+    private Integer toLocationId;
     private int userId;
     private String movementType;
     private LocalDateTime movedAt;
@@ -14,7 +14,7 @@ public class StockMovement {
     public StockMovement() {
     }
 
-    public StockMovement(int movementId, int containerId, int fromLocationId, int toLocationId, int userId, String movementType, LocalDateTime movedAt) {
+    public StockMovement(int movementId, int containerId, Integer fromLocationId, Integer toLocationId, int userId, String movementType, LocalDateTime movedAt) {
         this.movementId = movementId;
         this.containerId = containerId;
         this.fromLocationId = fromLocationId;
@@ -40,19 +40,19 @@ public class StockMovement {
         this.containerId = containerId;
     }
 
-    public int getFromLocationId() {
+    public Integer getFromLocationId() {
         return fromLocationId;
     }
 
-    public void setFromLocationId(int fromLocationId) {
+    public void setFromLocationId(Integer fromLocationId) {
         this.fromLocationId = fromLocationId;
     }
 
-    public int getToLocationId() {
+    public Integer getToLocationId() {
         return toLocationId;
     }
 
-    public void setToLocationId(int toLocationId) {
+    public void setToLocationId(Integer toLocationId) {
         this.toLocationId = toLocationId;
     }
 

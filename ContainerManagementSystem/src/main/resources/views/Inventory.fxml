@@ -93,14 +93,14 @@
                               <Insets bottom="20.0" />
                            </VBox.margin>
                         </Text>
-                        <TableView prefHeight="300.0" prefWidth="200.0" styleClass="custom-table">
+                        <TableView fx:id="moveHistoryTable" prefHeight="300.0" prefWidth="200.0" styleClass="custom-table">
                           <columns>
-                            <TableColumn prefWidth="320.0" text="Date" />
-                            <TableColumn prefWidth="320.0" text="Container No" />
-                              <TableColumn prefWidth="242.0" text="Movement" />
-                              <TableColumn minWidth="0.0" prefWidth="150.0" text="From" />
-                              <TableColumn prefWidth="150.0" text="To" />
-                              <TableColumn prefWidth="276.0" text="By" />
+                            <TableColumn fx:id="colDateTime" prefWidth="320.0" text="Date &amp; Time" />
+                            <TableColumn fx:id="colContainerNo" prefWidth="320.0" text="Container No" />
+                              <TableColumn fx:id="colMovement" prefWidth="242.0" text="Movement" />
+                              <TableColumn fx:id="colFrom" minWidth="0.0" prefWidth="150.0" text="From" />
+                              <TableColumn fx:id="colTo" prefWidth="150.0" text="To" />
+                              <TableColumn fx:id="colBy" prefWidth="276.0" text="By" />
                           </columns>
                         </TableView>
                      </children>

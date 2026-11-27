@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -25,7 +26,9 @@ import javafx.scene.input.MouseEvent;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Container;
+import lk.ijse.containermanagementsystem.model.StockMovement;
 import lk.ijse.containermanagementsystem.model.YardLocation;
+import lk.ijse.containermanagementsystem.model.enums.MovementType;
 import lk.ijse.containermanagementsystem.model.enums.YardSlotStatus;
 import lk.ijse.containermanagementsystem.model.table.LocationTbl;
 
@@ -272,7 +275,7 @@ public class YardController implements Initializable {
     
     //========================= Delete Location =========================
 
-    public void deleteSupplier(String id) {
+    public void deleteLocation(String id) {
         try {
 
             conn = DBConnection.getInstance().getConnection();
@@ -312,7 +315,7 @@ public class YardController implements Initializable {
 
         String locID = selectedLocation.getId();
 
-        deleteSupplier(locID);
+        deleteLocation(locID);
         cleanFields();
         selectedLocation= null;
         loadLocationTable();
@@ -665,12 +668,170 @@ public class YardController implements Initializable {
     //========================= STOCK MOVING =========================    
     
     public void moveStock(){
+        int contId = 0;
+        int fromId = 0;
+        int toId = 0;
         
+        try{
+            contId = containerComboBox.getSelectionModel().getSelectedItem().getContainerId();
+            fromId = fromLocationComboBox.getSelectionModel().getSelectedItem().getLocationId();
+            toId = toLocationComboBox.getSelectionModel().getSelectedItem().getLocationId();
+        } catch (Exception e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Please fill all fields!");
+            return;
+        }
+        
+        StockMovement move = new StockMovement(
+                0,
+                contId,
+                fromId,
+                toId,
+                LoginController.loginUser.getUserId(),
+                MovementType.MOVED.getName(),
+                LocalDateTime.now()
+        );
+        
+        
+        handleMovingStock(move);
+    }
+    
+    public void handleMovingStock(StockMovement move){
+        try{
+            conn.setAutoCommit(false);
+            
+            int r1 = updateMovementTable(move);
+            int r2 = updateContainerLocation(move);
+            int r3 = updateLocationStatus(move);
+            
+            if(r1 > 0 && r2 > 0 && r3 > 0) {
+                
+                conn.commit();
+                conn.setAutoCommit(true);
+                Notify.showNotification("Success", "Container moved successfully!");
+                loadLocationTable();
+                loadContainerComboBox();
+                loadFromLocationComboBox();
+                loadToLocationComboBox();
+                
+            } else {
+                conn.rollback();
+                conn.setAutoCommit(true);
+                Notify.showErrorNotification("Error", "Something went wrong!");
+            }
+            
+        }catch(SQLException e){
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+        cleanFields();
+    }
+    
+    private int updateMovementTable(StockMovement move) throws SQLException {
+            
+        String query = "INSERT INTO "
+                    + "stock_movements("
+                    + "container_id,"
+                    + "from_location_id,"
+                    + "to_location_id,"
+                    + "user_id,"
+                    + "movement_type,"
+                    + "moved_at) "
+                    + "VALUES(?,?,?,?,?,?)";
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, move.getContainerId());
+            pstmt.setInt(2, move.getFromLocationId());
+            pstmt.setInt(3, move.getToLocationId());
+            pstmt.setInt(4, move.getUserId());
+            pstmt.setString(5, move.getMovementType());
+            pstmt.setObject(6, move.getMovedAt());
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+                System.out.println("Movement history updated");
+            } else {
+                System.out.println("Something went wrong(movement history)!");
+            }
+
+            pstmt.close();
+            
+            return result;
+    }
+    
+    private int updateContainerLocation(StockMovement move) throws SQLException {
+        
+        String query = "UPDATE containers SET "
+                + "location_id=? "
+                + "WHERE container_id=?";
+
+        PreparedStatement pstmt = conn.prepareStatement(query);
+
+        pstmt.setInt(1, move.getToLocationId());
+        pstmt.setInt(2, move.getContainerId());
+
+        int result = pstmt.executeUpdate();
+
+        if (result > 0) {
+            System.out.println("Container location changed");
+        } else {
+            System.out.println("Error changing container location");
+        }
+
+        pstmt.close();
+        return result;
+    }
+    
+    private int updateLocationStatus(StockMovement move) throws SQLException{
+        String freeQuery = "UPDATE yard_locations SET "
+                + "status=? "
+                + "WHERE location_id=?";
+
+        PreparedStatement pstmt = conn.prepareStatement(freeQuery);
+
+        pstmt.setString(1, YardSlotStatus.FREE.getName());
+        pstmt.setInt(2, move.getFromLocationId());
+
+        int result = pstmt.executeUpdate();
+
+        if (result > 0) {
+            System.out.println("From slot changed to free");
+        } else {
+            System.out.println("Error changing from slot location");
+        }
+
+        pstmt.close();
+        
+        String occupyQuery = "UPDATE yard_locations SET "
+                + "status=? "
+                + "WHERE location_id=?";
+
+        PreparedStatement pstmt2 = conn.prepareStatement(occupyQuery);
+
+        pstmt2.setString(1, YardSlotStatus.OCCUPIED.getName());
+        pstmt2.setInt(2, move.getToLocationId());
+
+        int result2 = pstmt2.executeUpdate();
+
+        if (result2 > 0) {
+            System.out.println("To slot changed to occupied");
+        } else {
+            System.out.println("Error changing to slot location");
+        }
+
+        pstmt2.close();
+        
+        if(result > 0 && result2 > 0){
+            return 1;
+        } else {
+            return 0;
+        }
     }
     
     @FXML
     void clickMoveBtn(ActionEvent event) {
-
+        moveStock();
     }
     
 }
