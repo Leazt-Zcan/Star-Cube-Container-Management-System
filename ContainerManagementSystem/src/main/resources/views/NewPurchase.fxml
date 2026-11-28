@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="subPane" prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.containermanagementsystem.controller.NewPurchaseController">
+   <children>
+      <Button fx:id="backBtn" layoutX="40.0" layoutY="1.0" mnemonicParsing="false" onAction="#clickBackBtn" style="-fx-background-color: none;" text="&lt;&lt; Back" textFill="WHITE">
+         <font>
+            <Font name="Google Sans Regular" size="16.0" />
+         </font>
+      </Button>
+      <VBox prefHeight="900.0" prefWidth="1540.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
+         <children>
+            <VBox prefHeight="170.0" prefWidth="100.0" styleClass="divide-box">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Purchase Order">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="90.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Supplier" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="supplierComboBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Order Date" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="orderDateTExt" prefHeight="50.0" promptText="DD/MM/YYYY" styleClass="custom-textfield">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="PO No" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="poNoText" prefHeight="50.0" promptText="PO-00001" styleClass="custom-textfield">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Status" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="purchaseStatusBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="230.0" prefWidth="100.0" styleClass="divide-box">
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Order Line">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="90.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Category" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="categoryComboBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Condition" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="conditionComboBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Quantity" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="qtyText" prefHeight="50.0" styleClass="custom-textfield">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
+                           <children>
+                              <Label text="Unit Cost (AED)" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="unitCostText" prefHeight="50.0" styleClass="custom-textfield">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="TOP_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <Button fx:id="addLineBtn" mnemonicParsing="false" onAction="#clickAddLineBtn" prefHeight="50.0" prefWidth="180.0" styleClass="highlight-button" text="Add Order Line" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+            </VBox>
+            <HBox prefHeight="360.0" prefWidth="200.0" spacing="30.0">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <children>
+                  <VBox prefHeight="150.0" prefWidth="900.0" styleClass="divide-box">
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Order Lines">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                        <TableView fx:id="orderLinesTable" prefHeight="260.0" prefWidth="200.0" styleClass="custom-table">
+                          <columns>
+                            <TableColumn fx:id="colCategory" prefWidth="240.0" text="Category" />
+                            <TableColumn fx:id="colCondition" minWidth="0.0" prefWidth="190.0" text="Condition" />
+                              <TableColumn fx:id="colQty" prefWidth="100.0" text="Qty" />
+                              <TableColumn fx:id="colUnitCost" prefWidth="145.0" text="Unit Cost" />
+                              <TableColumn fx:id="colLineTotal" prefWidth="150.0" text="Line Total" />
+                          </columns>
+                           <VBox.margin>
+                              <Insets bottom="20.0" top="10.0" />
+                           </VBox.margin>
+                        </TableView>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="150.0" prefWidth="610.0" styleClass="divide-box">
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <HBox prefHeight="60.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="200.0" prefWidth="275.0">
+                                 <children>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Payments to Supplier">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_RIGHT" prefHeight="200.0" prefWidth="275.0" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="56.0" prefWidth="200.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="275.0">
+                                 <children>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Total (AED)">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="275.0">
+                                 <children>
+                                    <Text fx:id="totalLabel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="0.00">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                                 <padding>
+                                    <Insets right="10.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="275.0">
+                                 <children>
+                                    <Label text="Amount" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="amountText" prefHeight="50.0" styleClass="custom-textfield">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="16.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets top="7.0" />
+                                       </VBox.margin>
+                                    </TextField>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="275.0">
+                                 <children>
+                                    <Label text="Payment Method" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <ComboBox fx:id="methodComboBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                                       <VBox.margin>
+                                          <Insets top="7.0" />
+                                       </VBox.margin>
+                                    </ComboBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="TOP_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="20.0">
+               <children>
+                  <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#clickCancelBtn" prefHeight="50.0" prefWidth="120.0" styleClass="nonhighlight-button" text="Cancel" textFill="WHITE">
+                     <font>
+                        <Font name="Google Sans Bold" size="20.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="saveOrderBtn" mnemonicParsing="false" onAction="#clickSaveOrderBtn" prefHeight="50.0" prefWidth="180.0" styleClass="highlight-button" text="Save Order" textFill="WHITE">
+                     <font>
+                        <Font name="Google Sans Bold" size="20.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

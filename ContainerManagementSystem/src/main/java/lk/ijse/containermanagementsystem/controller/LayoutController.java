@@ -67,8 +67,9 @@ public class LayoutController implements Initializable{
     private Button navBtnYard;
 
     @FXML
-    void clickBtnBackup(ActionEvent event) {
-
+    void clickBtnBackup(ActionEvent event) throws IOException {
+        loadFxml("Backup");
+        currentWindowText.setText("Backup & Restore");
     }
 
     @FXML
@@ -102,23 +103,27 @@ public class LayoutController implements Initializable{
     }
 
     @FXML
-    void clickBtnPurchase(ActionEvent event) {
-
+    void clickBtnPurchase(ActionEvent event) throws IOException {
+        loadFxml("Purchase");
+        currentWindowText.setText("Purchase Management");
     }
 
     @FXML
-    void clickBtnQuotation(ActionEvent event) {
-
+    void clickBtnQuotation(ActionEvent event) throws IOException {
+        loadFxml("Quotation");
+        currentWindowText.setText("Quotation Management");
     }
 
     @FXML
-    void clickBtnReport(ActionEvent event) {
-
+    void clickBtnReport(ActionEvent event) throws IOException {
+        loadFxml("Report");
+        currentWindowText.setText("Reports");
     }
 
     @FXML
-    void clickBtnSale(ActionEvent event) {
-
+    void clickBtnSale(ActionEvent event) throws IOException {
+        loadFxml("Sale");
+        currentWindowText.setText("Sales Management");
     }
 
     @FXML

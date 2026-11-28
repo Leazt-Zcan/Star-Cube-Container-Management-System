@@ -20,6 +20,26 @@
     -fx-border-color: #3B3B3F;
 }
 
+.custom-toggle-button{
+    -fx-background-color: none;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+    -fx-border-color: #3B3B3F;
+}
+
+.custom-toggle-button:hover{
+    -fx-border-color: #00274D;
+    -fx-background-color: #00274D;
+}
+
+.custom-toggle-button:selected{
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-border-color: #0c66ab;
+    -fx-background-color: #00274D;
+}
+
 .custom-textfield {
     -fx-background-color: none;
     -fx-background-radius: 10;
@@ -56,6 +76,14 @@
 
 custom-combobox :hover {
     -fx-background-color: #3B3B3F;
+}
+
+.draft-label {
+    -fx-background-color: #4A3F4A;
+    -fx-text-fill: #D8C5D2;
+    -fx-padding: 4px 12px;
+    -fx-background-radius: 20px;
+    -fx-font-family:"Google Sans";
 }
 
 /* Arrow button background */
@@ -229,6 +257,98 @@ custom-combobox :hover {
     -fx-opacity: 0;
     -fx-padding: 0;
 }
+
+
+/* Main DatePicker */
+.custom-datepicker {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-border-color: #3B3B3F;
+}
+
+/* Date input field */
+.custom-datepicker > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8 0 0 8;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #a2a2a2;
+    -fx-border-color: transparent;
+    -fx-font-size: 16px;
+    -fx-font-family: "Google Sans";
+}
+
+/* Calendar button */
+.custom-datepicker > .arrow-button {
+    -fx-background-color: #3B3B3F;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 0 8 8 0;
+    -fx-padding: 0 15px;
+}
+
+.custom-datepicker > .arrow-button > .arrow {
+    -fx-background-color: #a2a2a2;
+    -fx-padding: 5px
+}
+
+/* Hover effect */
+.custom-datepicker > .arrow-button:hover {
+    -fx-background-color: #6B6B6F;
+}
+
+/* Focused DatePicker */
+.custom-datepicker:focused {
+    -fx-border-color: #0c66ab;
+    -fx-border-width: 2;
+}
+
+
+/* Calendar background */
+.date-picker-popup {
+    -fx-background-color: #242428;
+    -fx-border-color: #3B3B3F;
+    -fx-border-radius: 8;
+}
+
+/* Month and year header */
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #303036;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+/* Calendar cells */
+.date-picker-popup .day-cell {
+    -fx-background-color: #242428;
+    -fx-text-fill: #ffffff;
+}
+
+/* Hovered date */
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #3B3B3F;
+}
+
+/* Selected date */
+.date-picker-popup .selected {
+    -fx-background-color: #0c66ab;
+    -fx-text-fill: white;
+}
+
+/* Today's date */
+.date-picker-popup .today {
+    -fx-border-color: #0c66ab;
+    -fx-border-width: 1;
+}
+
+/* Previous and next month arrows */
+.date-picker-popup .spinner .button .left-arrow,
+.date-picker-popup .spinner .button .right-arrow {
+    -fx-background-color: #ffffff;
+}
+
 
 
 

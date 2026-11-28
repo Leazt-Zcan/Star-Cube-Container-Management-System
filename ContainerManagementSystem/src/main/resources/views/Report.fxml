@@ -1,8 +1,233 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-
-<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
-    
+<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.containermanagementsystem.controller.ReportController">
+   <children>
+      <VBox prefHeight="900.0" prefWidth="1540.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
+         <children>
+            <VBox prefHeight="240.0" prefWidth="100.0" styleClass="divide-box">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Choose a report">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="179.0" prefWidth="200.0" spacing="30.0">
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                     <children>
+                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="reportGroup" />
+                           </toggleGroup>
+                           <padding>
+                              <Insets left="30.0" right="30.0" />
+                           </padding>
+                           <graphic>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="7.0">
+                                 <children>
+                                    <Label text="Sales Summary" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Sales by date range" textFill="#a2a2a2">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                           <padding>
+                              <Insets left="30.0" right="30.0" />
+                           </padding>
+                           <graphic>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="7.0">
+                                 <children>
+                                    <Label text="Inventory Report" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Stock by category" textFill="#a2a2a2">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                           <padding>
+                              <Insets left="30.0" right="30.0" />
+                           </padding>
+                           <graphic>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="7.0">
+                                 <children>
+                                    <Label text="Purchase Report" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Orders by supplier" textFill="#a2a2a2">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                           <padding>
+                              <Insets left="30.0" right="30.0" />
+                           </padding>
+                           <graphic>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="7.0">
+                                 <children>
+                                    <Label text="Invoice" textFill="WHITE">
+                                       <font>
+                                          <Font name="Google Sans Bold" size="20.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Print a sale invoice" textFill="#a2a2a2">
+                                       <font>
+                                          <Font name="Google Sans Regular" size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </ToggleButton>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="230.0" prefWidth="100.0" styleClass="divide-box">
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Filters">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="90.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="760.0">
+                           <children>
+                              <Label text="From date" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <DatePicker prefHeight="50.0" prefWidth="760.0" promptText="DD/MM/YYYY" styleClass="custom-datepicker">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </DatePicker>
+                           </children>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="760.0">
+                           <children>
+                              <Label text="To date" textFill="WHITE">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="16.0" />
+                                 </font>
+                              </Label>
+                              <DatePicker prefHeight="50.0" prefWidth="760.0" promptText="DD/MM/YYYY" styleClass="custom-datepicker">
+                                 <VBox.margin>
+                                    <Insets top="7.0" />
+                                 </VBox.margin>
+                              </DatePicker>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="50.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" styleClass="highlight-button" text="Generate" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" styleClass="nonhighlight-button" text="Export PDF" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="370.0" prefWidth="100.0" styleClass="divide-box">
+               <padding>
+                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Choose an invoice to print">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <TableView prefHeight="300.0" prefWidth="200.0" styleClass="custom-table">
+                    <columns>
+                      <TableColumn prefWidth="290.0" text="Invoice" />
+                      <TableColumn prefWidth="300.0" text="Date &amp; Time" />
+                        <TableColumn prefWidth="290.0" text="Customer" />
+                        <TableColumn prefWidth="290.0" text="Amount" />
+                        <TableColumn prefWidth="290.0" text="Status" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets top="9.0" />
+                     </VBox.margin>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>

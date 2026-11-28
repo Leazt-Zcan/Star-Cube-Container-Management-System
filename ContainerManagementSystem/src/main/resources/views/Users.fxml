@@ -28,7 +28,7 @@
                <children>
                   <HBox prefHeight="20.0" prefWidth="200.0">
                      <children>
-                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Change Password">
+                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Change Your Password">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>

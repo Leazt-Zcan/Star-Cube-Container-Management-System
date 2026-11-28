@@ -1,8 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
-    
+<AnchorPane fx:id="subPane" prefHeight="960.0" prefWidth="1620.0" style="-fx-background-color: #2c2c2e; -fx-background-radius: 10 0 0 0;" stylesheets="@window_style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.containermanagementsystem.controller.SalesController">
+   <children>
+      <VBox prefHeight="900.0" prefWidth="1540.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
+         <children>
+            <VBox prefHeight="900.0" prefWidth="100.0">
+               <children>
+                  <HBox prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: none;">
+                     <children>
+                        <VBox prefHeight="100.0" prefWidth="450.0">
+                           <children>
+                              <TextField prefHeight="50.0" promptText="Search by Invoice No" styleClass="custom-textfield">
+                                 <font>
+                                    <Font name="Google Sans Regular" size="20.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="30.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <TableView prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
+                    <columns>
+                      <TableColumn prefWidth="151.66665649414062" text="Invoice No" />
+                        <TableColumn minWidth="0.0" prefWidth="250.0" text="Date" />
+                      <TableColumn prefWidth="300.0" text="Customer" />
+                        <TableColumn prefWidth="210.0" text="Total" />
+                        <TableColumn prefWidth="210.0" text="Paid" />
+                        <TableColumn prefWidth="210.0" text="Balance" />
+                        <TableColumn prefWidth="193.0" text="Status" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </TableView>
+                  <HBox prefHeight="50.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <Button fx:id="newSaleBtn" mnemonicParsing="false" onAction="#clickNewSaleBtn" prefHeight="50.0" prefWidth="50.0" styleClass="highlight-button" text="+" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Recieve Payment" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Print Invoice" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Bold" size="20.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="30.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>
