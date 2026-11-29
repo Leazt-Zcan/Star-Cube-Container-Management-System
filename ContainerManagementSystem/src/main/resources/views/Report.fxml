@@ -4,8 +4,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -113,12 +111,12 @@
                            <graphic>
                               <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="7.0">
                                  <children>
-                                    <Label text="Invoice" textFill="WHITE">
+                                    <Label text="Forecast Report" textFill="WHITE">
                                        <font>
                                           <Font name="Google Sans Bold" size="20.0" />
                                        </font>
                                     </Label>
-                                    <Label text="Print a sale invoice" textFill="#a2a2a2">
+                                    <Label text="Report tailored to help future decisions" textFill="#a2a2a2">
                                        <font>
                                           <Font name="Google Sans Regular" size="14.0" />
                                        </font>
@@ -182,12 +180,12 @@
                   </HBox>
                   <HBox prefHeight="50.0" prefWidth="200.0" spacing="30.0">
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" styleClass="highlight-button" text="Generate" textFill="WHITE">
+                        <Button fx:id="generateBtn" mnemonicParsing="false" onAction="#clickGenerateBtn" prefHeight="50.0" prefWidth="150.0" styleClass="highlight-button" text="Generate" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" styleClass="nonhighlight-button" text="Export PDF" textFill="WHITE">
+                        <Button fx:id="exportPdfBtn" mnemonicParsing="false" onAction="#clickExportPdfBtn" prefHeight="50.0" prefWidth="150.0" styleClass="nonhighlight-button" text="Export PDF" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
@@ -197,34 +195,6 @@
                         <Insets top="20.0" />
                      </VBox.margin>
                   </HBox>
-               </children>
-            </VBox>
-            <VBox prefHeight="370.0" prefWidth="100.0" styleClass="divide-box">
-               <padding>
-                  <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
-               </padding>
-               <children>
-                  <HBox prefHeight="20.0" prefWidth="200.0">
-                     <children>
-                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Choose an invoice to print">
-                           <font>
-                              <Font name="Google Sans Bold" size="20.0" />
-                           </font>
-                        </Text>
-                     </children>
-                  </HBox>
-                  <TableView prefHeight="300.0" prefWidth="200.0" styleClass="custom-table">
-                    <columns>
-                      <TableColumn prefWidth="290.0" text="Invoice" />
-                      <TableColumn prefWidth="300.0" text="Date &amp; Time" />
-                        <TableColumn prefWidth="290.0" text="Customer" />
-                        <TableColumn prefWidth="290.0" text="Amount" />
-                        <TableColumn prefWidth="290.0" text="Status" />
-                    </columns>
-                     <VBox.margin>
-                        <Insets top="9.0" />
-                     </VBox.margin>
-                  </TableView>
                </children>
             </VBox>
          </children>

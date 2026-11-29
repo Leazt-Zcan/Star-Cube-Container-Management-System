@@ -51,7 +51,7 @@
                               <Font name="Google Sans Regular" size="16.0" />
                            </font>
                         </TextField>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="110.0" styleClass="highlight-button" text="Backup" textFill="WHITE">
+                        <Button fx:id="backupBtn" mnemonicParsing="false" onAction="#clickBackupBtn" prefHeight="50.0" prefWidth="110.0" styleClass="highlight-button" text="Backup" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
@@ -89,7 +89,7 @@
                               <Font name="Google Sans Regular" size="16.0" />
                            </font>
                         </TextField>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="110.0" styleClass="nonhighlight-button" text="Restore" textFill="WHITE">
+                        <Button fx:id="restoreBtn" mnemonicParsing="false" onAction="#clickRestoreBtn" prefHeight="50.0" prefWidth="110.0" styleClass="nonhighlight-button" text="Restore" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
