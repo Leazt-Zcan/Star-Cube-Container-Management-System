@@ -62,7 +62,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="orderDateTExt" prefHeight="50.0" promptText="DD/MM/YYYY" styleClass="custom-textfield">
+                              <TextField fx:id="orderDateTExt" editable="false" prefHeight="50.0" promptText="YYYY-MM-DD" styleClass="custom-textfield">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>

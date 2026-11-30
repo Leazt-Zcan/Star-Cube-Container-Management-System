@@ -20,7 +20,7 @@
                      <children>
                         <VBox prefHeight="100.0" prefWidth="450.0">
                            <children>
-                              <TextField prefHeight="50.0" promptText="Search by PO no" styleClass="custom-textfield">
+                              <TextField fx:id="searchText" onKeyTyped="#typeSearchText" prefHeight="50.0" promptText="Search by PO no" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="20.0" />
                                  </font>
@@ -32,14 +32,14 @@
                         <Insets bottom="30.0" />
                      </VBox.margin>
                   </HBox>
-                  <TableView prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="purchaseTbl" onMouseClicked="#clickGetPurchaseInfo" prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
-                      <TableColumn prefWidth="151.66665649414062" text="PO No" />
-                      <TableColumn prefWidth="300.0" text="Supplier" />
-                        <TableColumn minWidth="0.0" prefWidth="300.0" text="Date" />
-                        <TableColumn prefWidth="290.0" text="Status" />
-                        <TableColumn prefWidth="240.0" text="Total (AED)" />
-                        <TableColumn prefWidth="240.0" text="Paid (AED)" />
+                      <TableColumn fx:id="colPoNo" prefWidth="151.66665649414062" text="PO No" />
+                      <TableColumn fx:id="colSupplier" prefWidth="350.0" text="Supplier" />
+                        <TableColumn fx:id="colDate" minWidth="0.0" prefWidth="275.0" text="Date" />
+                        <TableColumn fx:id="colStatus" prefWidth="265.0" text="Status" />
+                        <TableColumn fx:id="colTotal" prefWidth="240.0" text="Total (AED)" />
+                        <TableColumn fx:id="colPaid" prefWidth="240.0" text="Paid (AED)" />
                     </columns>
                      <VBox.margin>
                         <Insets />
@@ -52,7 +52,7 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Recieve Containers" textFill="WHITE">
+                        <Button fx:id="recieveContainersBtn" mnemonicParsing="false" onAction="#clickRecieveContainersBtn" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Recieve Containers" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>

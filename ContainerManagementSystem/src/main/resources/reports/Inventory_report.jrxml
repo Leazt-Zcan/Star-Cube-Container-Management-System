@@ -78,25 +78,25 @@ ORDER BY c.category_name;]]></query>
 		</element>
 	</pageHeader>
 	<columnHeader height="30" splitType="Stretch">
-		<element kind="staticText" uuid="a18b8093-d3eb-4a2a-865e-4734734c21f9" x="10" y="10" width="130" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="a18b8093-d3eb-4a2a-865e-4734734c21f9" x="10" y="10" width="140" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
 			<box leftPadding="5"/>
 			<text><![CDATA[Category]]></text>
 		</element>
-		<element kind="staticText" uuid="44f11b0c-93cb-4631-8fb7-1925608e8a96" x="140" y="10" width="140" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="44f11b0c-93cb-4631-8fb7-1925608e8a96" x="140" y="10" width="150" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
 			<box leftPadding="5"/>
 			<text><![CDATA[Condition]]></text>
 		</element>
-		<element kind="staticText" uuid="5fa4a965-f10d-4fa5-ae4b-76967641754f" x="280" y="10" width="80" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="5fa4a965-f10d-4fa5-ae4b-76967641754f" x="280" y="10" width="90" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
 			<box leftPadding="5"/>
 			<text><![CDATA[Quantity]]></text>
+		</element>
+		<element kind="staticText" uuid="400eb08d-429c-4ba6-880b-83c55a244b91" x="360" y="10" width="100" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
+			<box leftPadding="5"/>
+			<text><![CDATA[Reorder Level]]></text>
 		</element>
 		<element kind="staticText" uuid="8f942a73-eff2-4c61-8b99-eda1c961d48f" x="450" y="10" width="95" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
 			<box leftPadding="5"/>
 			<text><![CDATA[Status]]></text>
-		</element>
-		<element kind="staticText" uuid="400eb08d-429c-4ba6-880b-83c55a244b91" x="360" y="10" width="90" height="20" forecolor="#FFFFFF" backcolor="#4B4B4F" mode="Opaque" fontName="Inter" fontSize="9.0" bold="true" vTextAlign="Middle">
-			<box leftPadding="5"/>
-			<text><![CDATA[Reorder Level]]></text>
 		</element>
 	</columnHeader>
 	<detail>

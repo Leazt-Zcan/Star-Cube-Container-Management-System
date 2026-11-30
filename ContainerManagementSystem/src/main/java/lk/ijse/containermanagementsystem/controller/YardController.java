@@ -17,6 +17,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -46,7 +48,53 @@ public class YardController implements Initializable {
         colSlot.setCellValueFactory(new PropertyValueFactory<>("slot"));
         colBlockCode.setCellValueFactory(new PropertyValueFactory<>("blockCode"));
         colZone.setCellValueFactory(new PropertyValueFactory<>("zone"));
-        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        
+        colStatus.setCellFactory(col -> new TableCell<LocationTbl, Void>() {
+
+            Label labelFree = new Label("Available");
+
+            {
+                labelFree.setStyle(
+                        "-fx-background-color: #143D2B;"
+                        + "-fx-text-fill: #4ADE80;"
+                        + "-fx-padding: 4px 12px;"
+                        + "-fx-background-radius: 20px;"
+                        + "-fx-font-family:\"Google Sans\";"
+                );
+            }
+
+            Label labelOcc = new Label("Reserved");
+
+            {
+                labelOcc.setStyle(
+                        "-fx-background-color: #493D32;"
+                        + "-fx-text-fill: #EBC99D;"
+                        + "-fx-padding: 4px 12px;"
+                        + "-fx-background-radius: 20px;"
+                        + "-fx-font-family:\"Google Sans\";"
+                );
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                LocationTbl loc = getTableRow().getItem();
+
+                if (loc.getStatus().equals("Free")) {
+                    setGraphic(labelFree);
+                } else {
+                    setGraphic(labelOcc);
+                }
+
+            }
+
+        });
         
         blockStatusBox.getItems().addAll(YardSlotStatus.values());
         blockStatusBox.getSelectionModel().select(YardSlotStatus.FREE);

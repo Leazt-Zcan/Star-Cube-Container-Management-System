@@ -5,9 +5,9 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -44,7 +44,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <ComboBox prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
+                              <ComboBox fx:id="customerComboBox" prefHeight="50.0" prefWidth="365.0" styleClass="custom-combobox">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
@@ -58,14 +58,14 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <PasswordField prefHeight="50.0" promptText="Q-00001" styleClass="custom-textfield">
+                              <TextField fx:id="qNoText" prefHeight="50.0" promptText="Q-00001" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </PasswordField>
+                              </TextField>
                            </children>
                         </VBox>
                         <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
@@ -75,14 +75,14 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <PasswordField editable="false" prefHeight="50.0" promptText="DD/MM/YYYY" styleClass="custom-textfield">
+                              <TextField fx:id="issueDateText" editable="false" prefHeight="50.0" promptText="YYYY-MM-DD" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
-                              </PasswordField>
+                              </TextField>
                            </children>
                         </VBox>
                         <VBox alignment="BOTTOM_LEFT" prefHeight="200.0" prefWidth="365.0">
@@ -92,7 +92,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <DatePicker prefHeight="50.0" prefWidth="365.0" promptText="DD/MM/YYYY" styleClass="custom-datepicker">
+                              <DatePicker fx:id="validDate" prefHeight="50.0" prefWidth="365.0" promptText="YYYY-MM-DD" styleClass="custom-datepicker">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
@@ -118,11 +118,11 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Text>
-                        <TableView prefHeight="230.0" prefWidth="200.0" styleClass="custom-table">
+                        <TableView fx:id="containerTbl" prefHeight="230.0" prefWidth="200.0" styleClass="custom-table">
                           <columns>
-                            <TableColumn prefWidth="275.0" text="Container No" />
-                            <TableColumn minWidth="0.0" prefWidth="275.0" text="Category" />
-                              <TableColumn prefWidth="275.0" text="Price" />
+                            <TableColumn fx:id="colAllContainerNo" prefWidth="322.0" text="Container No" />
+                            <TableColumn fx:id="colAllCategory" minWidth="0.0" prefWidth="292.0" text="Category" />
+                              <TableColumn fx:id="colAllPrice" prefWidth="195.0" text="Price" />
                           </columns>
                            <VBox.margin>
                               <Insets bottom="20.0" top="10.0" />
@@ -130,7 +130,7 @@
                         </TableView>
                         <HBox alignment="TOP_RIGHT" prefHeight="50.0" prefWidth="200.0">
                            <children>
-                              <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="120.0" styleClass="highlight-button" text="Add Item">
+                              <Button fx:id="addItemBtn" mnemonicParsing="false" onAction="#clickAddItemBtn" prefHeight="50.0" prefWidth="120.0" styleClass="highlight-button" text="Add Item">
                                  <font>
                                     <Font name="Google Sans Bold" size="20.0" />
                                  </font>
@@ -171,7 +171,7 @@
                               </VBox>
                               <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="275.0">
                                  <children>
-                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="0">
+                                    <Text fx:id="itemNumberText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="0">
                                        <font>
                                           <Font name="Google Sans Regular" size="16.0" />
                                        </font>
@@ -196,7 +196,7 @@
                               </VBox>
                               <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="275.0">
                                  <children>
-                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="0.00">
+                                    <Text fx:id="totalText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="0.00">
                                        <font>
                                           <Font name="Google Sans Bold" size="16.0" />
                                        </font>
@@ -239,12 +239,12 @@
                   <Font name="Google Sans Bold" size="20.0" />
                </font>
             </Text>
-            <TableView prefHeight="182.0" prefWidth="200.0" styleClass="custom-table">
+            <TableView fx:id="quotaItemTable" prefHeight="182.0" prefWidth="200.0" styleClass="custom-table">
                <columns>
-                  <TableColumn prefWidth="60.0" text="#" />
-                  <TableColumn prefWidth="500.0" text="Container No" />
-                  <TableColumn minWidth="0.0" prefWidth="500.0" text="Category" />
-                  <TableColumn prefWidth="467.0" text="Price" />
+                  <TableColumn fx:id="colNo" prefWidth="60.0" text="#" />
+                  <TableColumn fx:id="colContainerNo" prefWidth="500.0" text="Container No" />
+                  <TableColumn fx:id="colCategory" minWidth="0.0" prefWidth="500.0" text="Category" />
+                  <TableColumn fx:id="colPrice" prefWidth="467.0" text="Price" />
                </columns>
                <VBox.margin>
                   <Insets bottom="20.0" top="10.0" />
@@ -252,12 +252,12 @@
             </TableView>
             <HBox alignment="TOP_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="20.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="120.0" styleClass="nonhighlight-button" text="Cancel" textFill="WHITE">
+                  <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#clickCancelBtn" prefHeight="50.0" prefWidth="120.0" styleClass="nonhighlight-button" text="Cancel" textFill="WHITE">
                      <font>
                         <Font name="Google Sans Bold" size="20.0" />
                      </font>
                   </Button>
-                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="180.0" styleClass="highlight-button" text="Save Quotation" textFill="WHITE">
+                  <Button fx:id="saveQuotaBtn" mnemonicParsing="false" onAction="#clickSaveQuotaBtn" prefHeight="50.0" prefWidth="180.0" styleClass="highlight-button" text="Save Quotation" textFill="WHITE">
                      <font>
                         <Font name="Google Sans Bold" size="20.0" />
                      </font>

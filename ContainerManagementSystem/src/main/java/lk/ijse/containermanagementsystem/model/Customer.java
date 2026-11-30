@@ -80,7 +80,7 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "Customer{" + "customerId=" + customerId + ", customerName=" + customerName + ", companyName=" + companyName + ", email=" + email + ", phone=" + phone + ", address=" + address + ", country=" + country + '}';
+        return getCustomerName();
     }
     
     

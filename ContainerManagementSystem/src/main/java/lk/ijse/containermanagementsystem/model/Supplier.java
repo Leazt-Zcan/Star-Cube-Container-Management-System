@@ -80,7 +80,7 @@ public class Supplier {
 
     @Override
     public String toString() {
-        return "Supplier{" + "supplierId=" + supplierId + ", supplierName=" + supplierName + ", contactPerson=" + contactPerson + ", email=" + email + ", phone=" + phone + ", address=" + address + ", country=" + country + '}';
+        return getSupplierName(); 
     }
     
     

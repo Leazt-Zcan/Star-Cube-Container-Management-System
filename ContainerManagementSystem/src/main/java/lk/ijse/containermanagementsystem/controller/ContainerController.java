@@ -16,6 +16,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -47,8 +49,54 @@ public class ContainerController implements Initializable {
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colLocation.setCellValueFactory(new PropertyValueFactory<>("location"));
         colCondition.setCellValueFactory(new PropertyValueFactory<>("condition"));
-        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
+        
+        colStatus.setCellFactory(col -> new TableCell<ContainerTbl, Void>() {
+
+            Label labelA = new Label("Available");
+
+            {
+                labelA.setStyle(
+                        "-fx-background-color: #143D2B;"
+                        + "-fx-text-fill: #4ADE80;"
+                        + "-fx-padding: 4px 12px;"
+                        + "-fx-background-radius: 20px;"
+                        + "-fx-font-family:\"Google Sans\";"
+                );
+            }
+
+            Label labelR = new Label("Reserved");
+
+            {
+                labelR.setStyle(
+                        "-fx-background-color: #493D32;"
+                        + "-fx-text-fill: #EBC99D;"
+                        + "-fx-padding: 4px 12px;"
+                        + "-fx-background-radius: 20px;"
+                        + "-fx-font-family:\"Google Sans\";"
+                );
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                ContainerTbl cont = getTableRow().getItem();
+
+                if (cont.getStatus().equals("Available")) {
+                    setGraphic(labelA);
+                } else {
+                    setGraphic(labelR);
+                }
+
+            }
+
+        });
         
         conditionComboBox.getItems().addAll(ConditionGrade.values());
         statusComboBox.getItems().addAll(ContainerStatus.values());
@@ -98,7 +146,7 @@ public class ContainerController implements Initializable {
     private TableColumn<ContainerTbl, String> colPrice;
 
     @FXML
-    private TableColumn<ContainerTbl, String> colStatus;
+    private TableColumn<ContainerTbl, Void> colStatus;
 
     @FXML
     private Button containerAddBtn;

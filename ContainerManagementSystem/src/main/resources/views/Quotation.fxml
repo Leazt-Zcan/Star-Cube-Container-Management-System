@@ -32,14 +32,14 @@
                         <Insets bottom="30.0" />
                      </VBox.margin>
                   </HBox>
-                  <TableView prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="quotationTbl" prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
-                      <TableColumn prefWidth="180.0" text="Quotation No" />
-                      <TableColumn prefWidth="300.0" text="Customer" />
-                        <TableColumn minWidth="0.0" prefWidth="280.0" text="Date" />
-                        <TableColumn prefWidth="280.0" text="Valid Until" />
-                        <TableColumn prefWidth="240.0" text="Status" />
-                        <TableColumn prefWidth="240.0" text="Amount (AED)" />
+                      <TableColumn fx:id="colQNo" prefWidth="180.0" text="Quotation No" />
+                      <TableColumn fx:id="colCustomer" prefWidth="300.0" text="Customer" />
+                        <TableColumn fx:id="colDate" minWidth="0.0" prefWidth="280.0" text="Date" />
+                        <TableColumn fx:id="colValidDate" prefWidth="280.0" text="Valid Until" />
+                        <TableColumn fx:id="colStatus" prefWidth="240.0" text="Status" />
+                        <TableColumn fx:id="colAmount" prefWidth="240.0" text="Amount (AED)" />
                     </columns>
                      <VBox.margin>
                         <Insets />

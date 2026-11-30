@@ -24,6 +24,14 @@ public enum PaymentMethod {
             return "Bank Transfer";
         }
         
+    },
+    
+    NONE {
+        @Override
+        public String getName() {
+            return "None";
+        }
+
     };
     
     public abstract String getName();
