@@ -23,6 +23,14 @@ public enum QuotaStatus {
             return "Rejected";
         }
 
+    },
+    
+    CONVERTED {
+        @Override
+        public String getName() {
+            return "Converted";
+        }
+        
     };
 
     public abstract String getName();

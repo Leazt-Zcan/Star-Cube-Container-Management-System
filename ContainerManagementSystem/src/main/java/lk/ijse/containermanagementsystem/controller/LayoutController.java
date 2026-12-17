@@ -2,21 +2,28 @@ package lk.ijse.containermanagementsystem.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import lk.ijse.containermanagementsystem.ContainerManagementSystem;
 import lk.ijse.containermanagementsystem.model.User;
 import lk.ijse.containermanagementsystem.controller.LoginController;
+import lk.ijse.containermanagementsystem.db.DBConnection;
 
 public class LayoutController implements Initializable{
 
     User user;
+    Connection conn;
     
     @FXML
     private AnchorPane mainPane;
@@ -65,6 +72,12 @@ public class LayoutController implements Initializable{
 
     @FXML
     private Button navBtnYard;
+    
+    @FXML
+    private Label roleNameText;
+
+    @FXML
+    private Label usernameText;
 
     @FXML
     void clickBtnBackup(ActionEvent event) throws IOException {
@@ -151,6 +164,21 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        usernameText.setText(LoginController.loginUser.getFullName());
+        String roleName = null;
+        
+        try{
+            conn = DBConnection.getInstance().getConnection();
+
+            roleName = getRoleNameById(LoginController.loginUser.getRoleId());
+        
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+        
+        roleNameText.setText(roleName);
+        
         try{
             loadFxml("Dashboard");
         }catch (IOException e){
@@ -171,4 +199,20 @@ public class LayoutController implements Initializable{
         AnchorPane.setLeftAnchor(fxml, 0.0);
     }
     
+    public String getRoleNameById(int roleId) throws SQLException {
+        String query = "SELECT role_name FROM roles WHERE role_id = ?";
+
+        try (PreparedStatement pst = conn.prepareStatement(query)) {
+
+            pst.setInt(1, roleId);
+
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("role_name");
+                }
+            }
+        }
+
+        return null;
+    }
 }

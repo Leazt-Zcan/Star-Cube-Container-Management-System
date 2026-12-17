@@ -24,6 +24,9 @@ import javafx.scene.input.MouseEvent;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Customer;
+import lk.ijse.containermanagementsystem.model.table.CustomerPaymentTable;
+import lk.ijse.containermanagementsystem.model.table.CustomerQuotationsTbl;
+import lk.ijse.containermanagementsystem.model.table.CustomerSalesTbl;
 import lk.ijse.containermanagementsystem.model.table.CustomerTbl;
 
 public class CustomerController implements Initializable{
@@ -48,6 +51,17 @@ public class CustomerController implements Initializable{
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colCompany.setCellValueFactory(new PropertyValueFactory<>("company"));
         colCountry.setCellValueFactory(new PropertyValueFactory<>("country"));
+        
+        colQuotaDate.setCellValueFactory(new PropertyValueFactory<>("date"));
+        colQuotaStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        
+        colSaleInvoice.setCellValueFactory(new PropertyValueFactory<>("invoice"));
+        colSaleTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+        
+        colPayAmount.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        colPayDate.setCellValueFactory(new PropertyValueFactory<>("date"));
+        
+        
 
         loadCustomerTable();
     }
@@ -78,35 +92,35 @@ public class CustomerController implements Initializable{
 // ================== Quotation History Table ==================
 
     @FXML
-    private TableView<?> quotaHistoryTable;
+    private TableView<CustomerQuotationsTbl> quotaHistoryTable;
     
     @FXML
-    private TableColumn<?, ?> colQuotaDate;
+    private TableColumn<CustomerQuotationsTbl, String> colQuotaDate;
 
     @FXML
-    private TableColumn<?, ?> colQuotaStatus;
+    private TableColumn<CustomerQuotationsTbl, String> colQuotaStatus;
     
 // ================== Sales History Table ==================
 
     @FXML
-    private TableView<?> salesHistoryTable;
+    private TableView<CustomerSalesTbl> salesHistoryTable;
     
     @FXML
-    private TableColumn<?, ?> colSaleInvoice;
+    private TableColumn<CustomerSalesTbl, String> colSaleInvoice;
 
     @FXML
-    private TableColumn<?, ?> colSaleTotal;
+    private TableColumn<CustomerSalesTbl, String> colSaleTotal;
     
 // ================== Payments History Table ==================    
     
     @FXML
-    private TableView<?> paymentsHistoryTable;
+    private TableView<CustomerPaymentTable> paymentsHistoryTable;
     
     @FXML
-    private TableColumn<?, ?> colPayAmount;
+    private TableColumn<CustomerPaymentTable, String> colPayAmount;
 
     @FXML
-    private TableColumn<?, ?> colPayDate;
+    private TableColumn<CustomerPaymentTable, String> colPayDate;
 
     @FXML
     private Button customerAddBtn;
@@ -438,6 +452,9 @@ public class CustomerController implements Initializable{
         customerAddressText.setText("");
         customerCompanyText.setText("");
         customerCountryText.setText("");
+        quotaHistoryTable.getItems().clear();
+        salesHistoryTable.getItems().clear();
+        paymentsHistoryTable.getItems().clear();
     }
     
 // ================== Load Customer Table ==================        
@@ -527,13 +544,146 @@ public class CustomerController implements Initializable{
     @FXML
     void clickGetCustomerInfo(MouseEvent event) {
         selectedCustomer = customerTable.getSelectionModel().getSelectedItem();
+
+        if (selectedCustomer == null) {
+            return;
+        }
+
         customerNameText.setText(selectedCustomer.getName());
         customerPhoneText.setText(selectedCustomer.getPhone());
         customerEmailtext.setText(selectedCustomer.getEmail());
         customerAddressText.setText(selectedCustomer.getAddress());
         customerCompanyText.setText(selectedCustomer.getCompany());
         customerCountryText.setText(selectedCustomer.getCountry());
+
+        int customerId = Integer.parseInt(selectedCustomer.getId());
+
+        loadQuotationHistory(customerId);
+        loadSalesHistory(customerId);
+        loadPaymentsHistory(customerId);
     }
     
+    // ================== Load Quotation History ==================
+    public void loadQuotationHistory(int customerId) {
+
+        List<CustomerQuotationsTbl> quotaList = new ArrayList<>();
+
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT quotation_date, status "
+                    + "FROM quotations "
+                    + "WHERE customer_id=? "
+                    + "ORDER BY quotation_date DESC, quotation_id DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, customerId);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                CustomerQuotationsTbl quota = new CustomerQuotationsTbl(
+                        result.getString("quotation_date"),
+                        result.getString("status")
+                );
+
+                quotaList.add(quota);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Failed to load quotation history!");
+        }
+
+        ObservableList<CustomerQuotationsTbl> obList
+                = FXCollections.observableArrayList(quotaList);
+
+        quotaHistoryTable.setItems(obList);
+    }
     
+    // ================== Load Sales History ==================
+    public void loadSalesHistory(int customerId) {
+
+        List<CustomerSalesTbl> salesList = new ArrayList<>();
+
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT invoice_no, total_amount "
+                    + "FROM sales "
+                    + "WHERE customer_id=? "
+                    + "ORDER BY sale_date DESC, sale_id DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, customerId);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                CustomerSalesTbl sale = new CustomerSalesTbl(
+                        result.getString("invoice_no"),
+                        String.format("%.2f", result.getDouble("total_amount"))
+                );
+
+                salesList.add(sale);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Failed to load sales history!");
+        }
+
+        ObservableList<CustomerSalesTbl> obList
+                = FXCollections.observableArrayList(salesList);
+
+        salesHistoryTable.setItems(obList);
+    }
+    
+    // ================== Load Payments History ==================
+    public void loadPaymentsHistory(int customerId) {
+
+        List<CustomerPaymentTable> paymentList = new ArrayList<>();
+
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT p.payment_date, p.amount "
+                    + "FROM customer_payments p "
+                    + "INNER JOIN sales s ON p.sale_id = s.sale_id "
+                    + "WHERE s.customer_id=? "
+                    + "ORDER BY p.payment_date DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, customerId);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                CustomerPaymentTable payment = new CustomerPaymentTable(
+                        result.getString("payment_date"),
+                        String.format("%.2f", result.getDouble("amount"))
+                );
+
+                paymentList.add(payment);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Failed to load payment history!");
+        }
+
+        ObservableList<CustomerPaymentTable> obList
+                = FXCollections.observableArrayList(paymentList);
+
+        paymentsHistoryTable.setItems(obList);
+    }
 }

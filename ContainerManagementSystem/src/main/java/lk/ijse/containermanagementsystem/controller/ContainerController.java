@@ -40,7 +40,7 @@ public class ContainerController implements Initializable {
     ContainerTbl selectedContainerTbl = null;
     Container selectedContainer = null;
     
-    private final String CONTAINER_NO_REGEX = "^SCC[0-9]{8}$";
+    private final String CONTAINER_NO_REGEX = "^SCC[0-9]{15}$";
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -76,6 +76,18 @@ public class ContainerController implements Initializable {
                         + "-fx-font-family:\"Google Sans\";"
                 );
             }
+            
+            Label labelS = new Label("Sold");
+            
+            {
+                labelS.setStyle(
+                        "-fx-background-color: #4A3F4A;"
+                        + "-fx-text-fill: #D8C5D2;"
+                        + "-fx-padding: 4px 12px;"
+                        + "-fx-background-radius: 20px;"
+                        + "-fx-font-family:\"Google Sans\";"
+                );
+            }
 
             @Override
             protected void updateItem(Void item, boolean empty) {
@@ -90,8 +102,10 @@ public class ContainerController implements Initializable {
 
                 if (cont.getStatus().equals("Available")) {
                     setGraphic(labelA);
-                } else {
+                } else if (cont.getStatus().equals("Reserved")){
                     setGraphic(labelR);
+                } else {
+                    setGraphic(labelS);
                 }
 
             }
@@ -705,16 +719,37 @@ public class ContainerController implements Initializable {
         List<ContainerTbl> contTblList = new ArrayList<ContainerTbl>();
 
         for (Container c : contList) {
-            ContainerTbl contTbl = new ContainerTbl(
-                    String.valueOf(c.getContainerId()),
-                    c.getContainerNo(),
-                    getCategoryName(c.getCategoryId()),
-                    c.getConditionGrade(),
-                    getBlockCode(c.getLocationId()),
-                    c.getStatus(),
-                    String.valueOf(c.getSellingPrice())
-            );
-            contTblList.add(contTbl);
+            
+            if(c.getLocationId() == null){
+                ContainerTbl contTbl = new ContainerTbl(
+                        String.valueOf(c.getContainerId()),
+                        c.getContainerNo(),
+                        getCategoryName(c.getCategoryId()),
+                        c.getConditionGrade(),
+                        " - ",
+                        c.getStatus(),
+                        String.valueOf(c.getSellingPrice())
+                );
+                
+                contTblList.add(contTbl);
+                
+            } else {
+                ContainerTbl contTbl = new ContainerTbl(
+                        String.valueOf(c.getContainerId()),
+                        c.getContainerNo(),
+                        getCategoryName(c.getCategoryId()),
+                        c.getConditionGrade(),
+                        getBlockCode(c.getLocationId()),
+                        c.getStatus(),
+                        String.valueOf(c.getSellingPrice())
+                );
+                
+                contTblList.add(contTbl);
+                
+            }
+            
+            
+            
         }
 
         ObservableList<ContainerTbl> obList = FXCollections.observableArrayList(contTblList);
@@ -790,7 +825,13 @@ public class ContainerController implements Initializable {
                 int id = Integer.parseInt(result.getString("container_id"));
                 String no = result.getString("container_no");
                 int categoryId = Integer.parseInt(result.getString("category_id"));
-                int locationId = Integer.parseInt(result.getString("location_id"));
+                
+                Integer locationId = null;
+                
+                if(!(result.getString("location_id") == null)){
+                        locationId = Integer.parseInt(result.getString("location_id"));
+                } 
+                
                 Integer poId = result.getInt("po_id");
                 String condition = result.getString("condition_grade");
                 String status = result.getString("status");

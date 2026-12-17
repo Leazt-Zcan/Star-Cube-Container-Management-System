@@ -7,7 +7,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +33,12 @@ import javafx.scene.layout.AnchorPane;
 import lk.ijse.containermanagementsystem.ContainerManagementSystem;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
+import lk.ijse.containermanagementsystem.model.Container;
 import lk.ijse.containermanagementsystem.model.PurchaseOrder;
+import lk.ijse.containermanagementsystem.model.PurchaseOrderItem;
+import lk.ijse.containermanagementsystem.model.enums.ContainerStatus;
+import lk.ijse.containermanagementsystem.model.enums.OrderStatus;
+import lk.ijse.containermanagementsystem.model.enums.YardSlotStatus;
 import lk.ijse.containermanagementsystem.model.table.PurchaseTbl;
 
 public class PurchaseController implements Initializable {
@@ -50,7 +57,7 @@ public class PurchaseController implements Initializable {
 
         colStatus.setCellFactory(col -> new TableCell<PurchaseTbl, Void>() {
 
-            Label labelRecieved = new Label("Recieved");
+            Label labelRecieved = new Label("Received");
 
             {
                 labelRecieved.setStyle(
@@ -85,7 +92,7 @@ public class PurchaseController implements Initializable {
 
                 PurchaseTbl order = getTableRow().getItem();
 
-                if (order.getStatus().equals("Recieved")) {
+                if (order.getStatus().equals("Received")) {
                     setGraphic(labelRecieved);
                 } else {
                     setGraphic(labelPending);
@@ -147,22 +154,336 @@ public class PurchaseController implements Initializable {
     @FXML
     private Button recieveContainersBtn;
 
-    @FXML
-    private TextField searchText;
-
-    @FXML
-    void clickGetPurchaseInfo(MouseEvent event) {
-
-    }
-
+    
+    
     @FXML
     void clickRecieveContainersBtn(ActionEvent event) {
+        PurchaseTbl selectedPurchase = purchaseTbl.getSelectionModel().getSelectedItem();
 
+        if (selectedPurchase == null) {
+            Notify.showErrorNotification("Error", "Please select a purchase order!");
+            return;         
+        }
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT po_id FROM purchase_orders WHERE po_no = ?";
+
+            try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+                pstmt.setString(1, selectedPurchase.getPoNo());
+
+                try (ResultSet result = pstmt.executeQuery()) {
+
+                    if (result.next()) {
+
+                        int poId = result.getInt("po_id");
+
+                        recieveContainers(poId);
+
+                    } else {
+
+                        Notify.showErrorNotification("Error", "Purchase order not found!");
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            Notify.showErrorNotification(
+                    "Error",
+                    "Unable to retrieve purchase order!"
+            );
+        }
     }
 
-    @FXML
-    void typeSearchText(KeyEvent event) {
+    public void recieveContainers(int id){
+        try {
 
+            conn = DBConnection.getInstance().getConnection();
+
+            boolean previousAutoCommit = conn.getAutoCommit();
+
+            conn.setAutoCommit(false);
+
+            try {
+
+                String poQuery = "SELECT status FROM purchase_orders "
+                        + "WHERE po_id = ? FOR UPDATE";
+
+                try (PreparedStatement pstmt = conn.prepareStatement(poQuery)) {
+
+                    pstmt.setInt(1, id);
+
+                    try (ResultSet result = pstmt.executeQuery()) {
+
+                        if (!result.next()) {
+                            throw new SQLException("Purchase order not found!");
+                        }
+
+                        if ("Received".equalsIgnoreCase(
+                                result.getString("status"))) {
+                            throw new SQLException(
+                                    "This purchase order has already been received!"
+                            );
+                        }
+                    }
+                }
+
+                List<PurchaseOrderItem> itemList = getPurchaseItems(id);
+
+                if (itemList.isEmpty()) {
+                    throw new SQLException("Purchase order has no items!");
+                }
+
+                int totalQuantity = 0;
+
+                for (PurchaseOrderItem item : itemList) {
+                    totalQuantity += item.getQuantity();
+                }
+
+                List<Integer> locationList = getAvailableLocations(totalQuantity);
+
+                if (locationList.size() != totalQuantity) {
+                    throw new SQLException("Not enough available yard locations! ");
+                }
+
+                int locationIndex = 0;
+
+                for (PurchaseOrderItem item : itemList) {
+
+                    for (int i = 0; i < item.getQuantity(); i++) {
+
+                        int locationId = locationList.get(locationIndex++);
+
+                        double sellingPrice = item.getUnitCost()*110/(double)100;
+
+                        String containerNo = generateContainerNo();
+
+                        Container cont = new Container(
+                                0,
+                                containerNo,
+                                item.getCategoryId(),
+                                locationId,
+                                id,
+                                item.getConditionGrade(),
+                                "Available",
+                                item.getUnitCost(),
+                                sellingPrice
+                        );
+
+                        addContainer(cont);
+                        
+                        try {
+                            Thread.sleep(1);
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                            break;
+                        }
+                    }
+                }
+
+                String updateQuery = "UPDATE purchase_orders "
+                        + "SET status = 'Received' "
+                        + "WHERE po_id = ?";
+
+                try (PreparedStatement pstmt = conn.prepareStatement(updateQuery)) {
+
+                    pstmt.setInt(1, id);
+
+                    if (pstmt.executeUpdate() != 1) {
+                        throw new SQLException("Unable to update purchase order status!");
+                    }
+                }
+                
+                conn.commit();
+                loadPurchaseTable();
+
+                Notify.showNotification("Success", totalQuantity + " containers received successfully!"
+                );
+
+            } catch (Exception e) {
+
+                conn.rollback();
+
+                e.printStackTrace();
+
+                Notify.showErrorNotification(
+                        "Receiving Failed",
+                        e.getMessage()
+                );
+
+            } finally {
+
+                conn.setAutoCommit(previousAutoCommit);
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            Notify.showErrorNotification(
+                    "Database Error",
+                    "Unable to receive containers!"
+            );
+        }
+    }
+    
+    public List<PurchaseOrderItem> getPurchaseItems(int poId){
+        List<PurchaseOrderItem> itemList = new ArrayList<>();
+
+        try {
+
+            String query = "SELECT * "
+                    + "FROM purchase_order_items "
+                    + "WHERE po_id = ? "
+                    + "ORDER BY po_item_id ASC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, poId);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                PurchaseOrderItem item = new PurchaseOrderItem(
+                        result.getInt("po_item_id"),
+                        result.getInt("po_id"),
+                        result.getInt("category_id"),
+                        result.getString("condition_grade"),
+                        result.getInt("quantity"),
+                        result.getDouble("unit_cost")
+                );
+
+                itemList.add(item);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to retrieve purchase items!", e);
+        }
+
+        return itemList;
+    }
+    
+    public List<Integer> getAvailableLocations(int count){
+        List<Integer> locationList = new ArrayList<>();
+
+        try {
+
+            String query = "SELECT location_id "
+                    + "FROM yard_locations "
+                    + "WHERE status = ? "
+                    + "ORDER BY location_id ASC "
+                    + "LIMIT ? FOR UPDATE";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, YardSlotStatus.FREE.getName());
+            pstmt.setInt(2, count);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+                locationList.add(result.getInt("location_id"));
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Unable to retrieve available locations!", e);
+        }
+
+        return locationList;
+    }
+    
+    public String generateContainerNo() {
+        
+        String contNo = "SCC" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMddHHmmssSSS"));
+        
+        return contNo;
+    }
+    
+    public void addContainer(Container cont) throws SQLException{
+
+        String query = "INSERT INTO containers("
+                + "container_no,"
+                + "category_id,"
+                + "location_id,"
+                + "po_id,"
+                + "condition_grade,"
+                + "status,"
+                + "purchase_cost,"
+                + "selling_price) "
+                + "VALUES(?,?,?,?,?,?,?,?)";
+
+        int containerId;
+
+        try (PreparedStatement pstmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+
+            pstmt.setString(1, cont.getContainerNo());
+            pstmt.setInt(2, cont.getCategoryId());
+            pstmt.setInt(3, cont.getLocationId());
+            pstmt.setInt(4, cont.getPoId());
+            pstmt.setString(5, cont.getConditionGrade());
+            pstmt.setString(6, cont.getStatus());
+            pstmt.setDouble(7, cont.getPurchaseCost());
+            pstmt.setDouble(8, cont.getSellingPrice());
+
+            pstmt.executeUpdate();
+
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+
+                if (!keys.next()) {
+                    throw new SQLException("Unable to retrieve container ID!");
+                }
+
+                containerId = keys.getInt(1);
+            }
+        }
+
+        updateSelectedLocation(cont.getLocationId());
+
+        String movementQuery = "INSERT INTO stock_movements("
+                + "container_id, from_location_id, to_location_id, "
+                + "user_id, movement_type, moved_at) "
+                + "VALUES(?, NULL, ?, ?, 'Received', ?)";
+
+        try (PreparedStatement pstmt = conn.prepareStatement(movementQuery)) {
+
+            pstmt.setInt(1, containerId);
+            pstmt.setInt(2, cont.getLocationId());
+            pstmt.setInt(3, LoginController.loginUser.getUserId());
+
+            pstmt.setTimestamp(4, Timestamp.valueOf(LocalDateTime.now()));
+
+            pstmt.executeUpdate();
+        }
+
+    }
+    
+    public void updateSelectedLocation(Integer id) throws SQLException {
+        String query = "UPDATE yard_locations SET status = ? "
+                + "WHERE location_id = ? AND status = ?";
+
+        try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setString(1, YardSlotStatus.OCCUPIED.getName());
+            pstmt.setInt(2, id);
+            pstmt.setString(3, YardSlotStatus.FREE.getName());
+
+            int result = pstmt.executeUpdate();
+
+            if (result != 1) {
+                throw new SQLException( "Unable to occupy yard location: " + id);
+            }
+        }
     }
     
     public void loadPurchaseTable(){
@@ -198,7 +519,7 @@ public class PurchaseController implements Initializable {
         try {
             conn = DBConnection.getInstance().getConnection();
 
-            String query = "SELECT * FROM purchase_orders";
+            String query = "SELECT * FROM purchase_orders ORDER BY po_id DESC";
 
             Statement stmt = conn.createStatement();
             ResultSet result = stmt.executeQuery(query);
@@ -291,5 +612,15 @@ public class PurchaseController implements Initializable {
         }
 
         return name;
+    }
+    
+    // ================ Search Purchase Orders ===================
+    
+    @FXML
+    private TextField searchText;
+
+    @FXML
+    void typeSearchText(KeyEvent event) {
+
     }
 }

@@ -32,7 +32,7 @@
                         <Insets bottom="30.0" />
                      </VBox.margin>
                   </HBox>
-                  <TableView fx:id="purchaseTbl" onMouseClicked="#clickGetPurchaseInfo" prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="purchaseTbl" prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
                       <TableColumn fx:id="colPoNo" prefWidth="151.66665649414062" text="PO No" />
                       <TableColumn fx:id="colSupplier" prefWidth="350.0" text="Supplier" />

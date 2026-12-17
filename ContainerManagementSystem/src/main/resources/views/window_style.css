@@ -349,6 +349,42 @@ custom-combobox :hover {
     -fx-background-color: #ffffff;
 }
 
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.axis-label {
+    -fx-text-fill: #a2a2a2;
+}
+
+.axis {
+    -fx-tick-label-fill: #a2a2a2;
+    -fx-tick-label-font-family: "Google Sans";
+    -fx-tick-label-font-size: 12px;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #3B3B3F;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #0c66ab;
+}
+
 
 
 

@@ -263,7 +263,7 @@ public class InventoryController implements Initializable {
 
             conn = DBConnection.getInstance().getConnection();
 
-            String query = "SELECT * FROM stock_movements";
+            String query = "SELECT * FROM stock_movements ORDER BY movement_id DESC";
 
             Statement stmt = conn.createStatement();
 

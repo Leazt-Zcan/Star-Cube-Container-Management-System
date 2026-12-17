@@ -18,7 +18,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
+import java.sql.Types;
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -34,6 +38,7 @@ import lk.ijse.containermanagementsystem.model.Container;
 import lk.ijse.containermanagementsystem.model.Customer;
 import lk.ijse.containermanagementsystem.model.Quotation;
 import lk.ijse.containermanagementsystem.model.enums.PaymentMethod;
+import lk.ijse.containermanagementsystem.model.enums.PaymentStatus;
 import lk.ijse.containermanagementsystem.model.table.QuotaContainerTbl;
 import lk.ijse.containermanagementsystem.model.table.QuotaItemTbl;
 
@@ -42,7 +47,7 @@ public class NewSaleController implements Initializable {
     Connection conn;
     private List<QuotaItemTbl> quotaItemTblList = new ArrayList<>();
     private final String INVNO_REGEX = "^INV-[0-9]{5}$";
-    private final String PRICE_REGEX = "^[0-9]+(\\\\.[0-9]{1,2})?$";
+    private final String PRICE_REGEX = "^[0-9]+(\\.[0-9]{1,2})?$";
 
     double subtotalAmount = 0.00;
     double totalAmount = 0.00;
@@ -214,11 +219,6 @@ public class NewSaleController implements Initializable {
     }
 
     @FXML
-    void clickSaveSaleBtn(ActionEvent event) {
-
-    }
-
-    @FXML
     void typeDiscount(KeyEvent event) {
         if(discountText.getText().matches(PRICE_REGEX)){
             discount = Double.parseDouble(discountText.getText());
@@ -322,7 +322,38 @@ public class NewSaleController implements Initializable {
     
     @FXML
     void clickCancelBtn(ActionEvent event) {
+        cleanFullForm();
+    }
+    
+    public void cleanFullForm(){
+        
+        invoiceNoText.clear();
+        discountText.clear();
+        paidText.clear();
 
+        customerComboBox.getSelectionModel().clearSelection();
+        quotaComboBox.getSelectionModel().selectFirst();
+        paymentMethodBox.getSelectionModel().clearSelection();
+
+        customerComboBox.setDisable(false);
+        containerVBox.setDisable(false);
+
+        quotaItemTblList.clear();
+        saleItemTable.getItems().clear();
+
+        subtotalAmount = 0.00;
+        totalAmount = 0.00;
+        balance = 0.00;
+        discount = 0.00;
+        paidAmount = 0.00;
+
+        subtotalText.setText("0.00");
+        totalText.setText("0.00");
+        balanceText.setText("0.00");
+
+        containerTbl.getSelectionModel().clearSelection();
+
+        loadContainerTable();
     }
     
     //=================== LOAD COMBO BOXES AND TABLES ======================
@@ -565,4 +596,325 @@ public class NewSaleController implements Initializable {
         }
         
     }
+    
+    // ================== Record Sale ==================
+    
+        @FXML
+    void clickSaveSaleBtn(ActionEvent event) {
+
+        // ================= Validation =================
+        
+        String invoiceNo = invoiceNoText.getText().trim();
+
+        if (!invoiceNo.matches(INVNO_REGEX)) {
+            Notify.showErrorNotification("Error", "Invalid invoice number!");
+            return;
+        }
+
+        Customer selectedCustomer = customerComboBox.getSelectionModel().getSelectedItem();
+
+        if (selectedCustomer == null) {
+            Notify.showErrorNotification("Error", "Please select a customer!");
+            return;
+        }
+
+        if (quotaItemTblList.isEmpty()) {
+            Notify.showErrorNotification("Error", "Please add at least one container!");
+            return;
+        }
+
+        if (!discountText.getText().isEmpty()
+                && !discountText.getText().matches(PRICE_REGEX)) {
+            Notify.showErrorNotification("Error", "Invalid discount amount!");
+            return;
+        }
+
+        if (!paidText.getText().isEmpty()
+                && !paidText.getText().matches(PRICE_REGEX)) {
+            Notify.showErrorNotification("Error", "Invalid paid amount!");
+            return;
+        }
+
+        double saleSubtotal = 0;
+
+        for (QuotaItemTbl item : quotaItemTblList) {
+            saleSubtotal += Double.parseDouble(item.getPrice());
+        }
+
+        double saleDiscount = discountText.getText().isEmpty()
+                ? 0 : Double.parseDouble(discountText.getText());
+
+        double salePaid = paidText.getText().isEmpty()
+                ? 0 : Double.parseDouble(paidText.getText());
+
+        if (saleDiscount > saleSubtotal) {
+            Notify.showErrorNotification("Error", "Discount cannot exceed subtotal!");
+            return;
+        }
+
+        double saleTotal = saleSubtotal - saleDiscount;
+
+        if (salePaid > saleTotal) {
+            Notify.showErrorNotification("Error", "Paid amount cannot exceed total amount!");
+            return;
+        }
+
+        if (salePaid > 0 && paymentMethodBox.getValue() == null) {
+            Notify.showErrorNotification("Error", "Please select a payment method!");
+            return;
+        }
+
+        int customerId = selectedCustomer.getCustomerId();
+        int userId = LoginController.loginUser.getUserId();
+
+        Quotation selectedQuotation = quotaComboBox.getValue();
+
+        Integer quotationId = null;
+
+        if (selectedQuotation != null
+                && !selectedQuotation.getqNo().equals("None")) {
+            quotationId = selectedQuotation.getQuotationId();
+        }
+
+        String paymentStatus;
+
+        if (salePaid == 0) {
+            paymentStatus = PaymentStatus.UNPAID.getName();
+        } else if (salePaid == saleTotal) {
+            paymentStatus = PaymentStatus.PAID.getName();
+        } else {
+            paymentStatus = PaymentStatus.PARTIAL.getName();
+        }
+
+        // ================= Trasnsaction =================
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            boolean previousAutoCommit = conn.getAutoCommit();
+
+            conn.setAutoCommit(false);
+
+            try {
+
+                // =============== Record Sale =================
+                
+                String saleQuery = "INSERT INTO sales "
+                        + "(invoice_no, "
+                        + "customer_id, "
+                        + "user_id, "
+                        + "quotation_id, "
+                        + "sale_date, "
+                        + "discount, "
+                        + "total_amount, "
+                        + "payment_status) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+                int saleId;
+
+                try (PreparedStatement pstmt = conn.prepareStatement(
+                        saleQuery, Statement.RETURN_GENERATED_KEYS)) {
+
+                    pstmt.setString(1, invoiceNo);
+                    pstmt.setInt(2, customerId);
+                    pstmt.setInt(3, userId);
+
+                    if (quotationId == null) {
+                        pstmt.setNull(4, Types.INTEGER);
+                    } else {
+                        pstmt.setInt(4, quotationId);
+                    }
+
+                    pstmt.setDate(5, java.sql.Date.valueOf(LocalDate.now()));
+                    pstmt.setDouble(6, saleDiscount);
+                    pstmt.setDouble(7, saleTotal);
+                    pstmt.setString(8, paymentStatus);
+
+                    pstmt.executeUpdate();
+
+                    try (ResultSet keys = pstmt.getGeneratedKeys()) {
+
+                        if (!keys.next()) {
+                            throw new SQLException("Unable to retrieve sale ID!");
+                        }
+
+                        saleId = keys.getInt(1);
+                    }
+                }
+
+                // ============== Record Sale Items ===============
+                String itemQuery = "INSERT INTO sale_items "
+                        + "(sale_id, container_id, unit_price) "
+                        + "VALUES (?, ?, ?)";
+
+                // ============== Update Containers, Yard Locations and Movement History ==============
+                
+                String containerQuery = "SELECT status, location_id "
+                        + "FROM containers "
+                        + "WHERE container_id = ? FOR UPDATE";
+
+                String updateContainerQuery = "UPDATE containers "
+                        + "SET status = 'Sold', location_id = NULL "
+                        + "WHERE container_id = ?";
+
+                String updateLocationQuery = "UPDATE yard_locations "
+                        + "SET status = 'Free' "
+                        + "WHERE location_id = ?";
+
+                String movementQuery = "INSERT INTO stock_movements "
+                        + "(container_id, "
+                        + "from_location_id, "
+                        + "to_location_id, "
+                        + "user_id, "
+                        + "movement_type, "
+                        + "moved_at) "
+                        + "VALUES (?, ?, NULL, ?, 'Sold', ?)";
+
+                try (
+                        PreparedStatement itemStmt = conn.prepareStatement(itemQuery); 
+                        PreparedStatement containerStmt = conn.prepareStatement(containerQuery); 
+                        PreparedStatement updateContainerStmt = conn.prepareStatement(updateContainerQuery); 
+                        PreparedStatement updateLocationStmt = conn.prepareStatement(updateLocationQuery); 
+                        PreparedStatement movementStmt = conn.prepareStatement(movementQuery)) {
+
+                    for (QuotaItemTbl item : quotaItemTblList) {
+
+                        int containerId = item.getId();
+                        double unitPrice = Double.parseDouble(item.getPrice());
+
+                        // ============= Check and lock container =============
+                        containerStmt.setInt(1, containerId);
+
+                        Integer locationId = null;
+
+                        try (ResultSet rs = containerStmt.executeQuery()) {
+
+                            if (!rs.next()) {
+                                throw new SQLException(
+                                        "Container not found: " + item.getContNo()
+                                );
+                            }
+
+                            String status = rs.getString("status");
+
+//                            if (!"Available".equalsIgnoreCase(status)) {
+//                                throw new SQLException(
+//                                        "Container " + item.getContNo()
+//                                        + " is no longer available!"
+//                                );
+//                            }
+
+// Select quotation feature does not work with this block.
+
+                            int locId = rs.getInt("location_id");
+
+                            if (!rs.wasNull()) {
+                                locationId = locId;
+                            }
+                        }
+
+                        // ============= Insert sale item =============
+                        
+                        itemStmt.setInt(1, saleId);
+                        itemStmt.setInt(2, containerId);
+                        itemStmt.setDouble(3, unitPrice);
+
+                        itemStmt.executeUpdate();
+
+                        updateContainerStmt.setInt(1, containerId);
+
+                        int updated = updateContainerStmt.executeUpdate();
+
+                        if (updated != 1) {
+                            throw new SQLException(
+                                    "Unable to update container: " + item.getContNo()
+                            );
+                        }
+
+                        if (locationId != null) {
+
+                            updateLocationStmt.setInt(1, locationId);
+
+                            updateLocationStmt.executeUpdate();
+                        }
+
+                        movementStmt.setInt(1, containerId);
+
+                        if (locationId == null) {
+                            movementStmt.setNull(2, Types.INTEGER);
+                        } else {
+                            movementStmt.setInt(2, locationId);
+                        }
+
+                        movementStmt.setInt(3, userId);
+
+                        movementStmt.setTimestamp(
+                                4,
+                                Timestamp.valueOf(LocalDateTime.now())
+                        );
+
+                        movementStmt.executeUpdate();
+                    }
+                }
+
+                if (salePaid > 0) {
+
+                    String paymentQuery = "INSERT INTO customer_payments "
+                            + "(sale_id, user_id, amount, payment_method, "
+                            + "payment_date, reference_no) "
+                            + "VALUES (?, ?, ?, ?, ?, ?)";
+
+                    try (PreparedStatement pstmt = conn.prepareStatement(paymentQuery)) {
+
+                        pstmt.setInt(1, saleId);
+                        pstmt.setInt(2, userId);
+                        pstmt.setDouble(3, salePaid);
+                        pstmt.setString(4, paymentMethodBox.getValue().getName());
+                        pstmt.setDate(5, java.sql.Date.valueOf(LocalDate.now()));
+                        
+                        LocalDateTime dateTime = LocalDateTime.now();
+                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+                        String refNo = "CUS-"+dateTime.format(formatter);
+                        
+                        pstmt.setString(6, refNo);
+
+                        pstmt.executeUpdate();
+                    }
+                }
+
+                conn.commit();
+                conn.setAutoCommit(previousAutoCommit);
+
+                Notify.showNotification(
+                        "Success",
+                        "Sale recorded successfully!"
+                );
+
+                cleanFullForm();
+                loadContainerTable();
+
+            } catch (Exception e) {
+
+                conn.rollback();
+                conn.setAutoCommit(previousAutoCommit);
+
+                e.printStackTrace();
+
+                Notify.showErrorNotification(
+                        "Sale Failed","Unable to record sale!"
+                );
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            Notify.showErrorNotification(
+                    "Database Error",
+                    "Something went wrong while recording the sale!"
+            );
+        }
+    }
+
+
 }

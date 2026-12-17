@@ -134,7 +134,7 @@ public class QuotationController implements Initializable {
 
             conn = DBConnection.getInstance().getConnection();
 
-            String query = "SELECT * FROM quotations";
+            String query = "SELECT * FROM quotations ORDER BY quotation_id DESC";
 
             Statement stmt = conn.createStatement();
 
@@ -236,16 +236,6 @@ public class QuotationController implements Initializable {
         return -1;
     }
     
-    //=================== Search Quotation ===================
-    
-    @FXML
-    private TextField searchQuotaNo;
-    
-    @FXML
-    void typeSearchQuotaNo(KeyEvent event) {
-
-    }
-
     //=================== Mark as Rejected / Accepted ===================
     
     @FXML
@@ -466,4 +456,114 @@ public class QuotationController implements Initializable {
             }
         }
     }
+    
+    //=================== Search Quotation ===================
+    
+    @FXML
+    private TextField searchQuotaNo;
+
+    @FXML
+    void typeSearchQuotaNo(KeyEvent event) {
+        String searchText = searchQuotaNo.getText().trim();
+
+        if (searchText.isEmpty()) {
+            loadQuotationTable();
+        } else {
+            loadSearchQuotationTable(searchText);
+        }
+    }
+    
+    public List<Quotation> searchQuotations(String searchText) {
+
+        List<Quotation> quotationList = new ArrayList<>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM quotations "
+                    + "WHERE quotation_no LIKE ? "
+                    + "ORDER BY quotation_id DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, "%" + searchText + "%");
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                int quotationId = result.getInt("quotation_id");
+                String quotationNo = result.getString("quotation_no");
+                int customerId = result.getInt("customer_id");
+                int userId = result.getInt("user_id");
+
+                LocalDate quotationDate = result.getObject(
+                        "quotation_date", LocalDate.class);
+
+                LocalDate validUntil = result.getObject(
+                        "valid_until", LocalDate.class);
+
+                String status = result.getString("status");
+                double totalAmount = result.getDouble("total_amount");
+
+                Quotation quotation = new Quotation(
+                        quotationId,
+                        quotationNo,
+                        customerId,
+                        userId,
+                        quotationDate,
+                        validUntil,
+                        status,
+                        totalAmount
+                );
+
+                quotationList.add(quotation);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+        return quotationList;
+    }
+    
+    public void loadSearchQuotationTable(String searchText) {
+
+        List<Quotation> quotationList = searchQuotations(searchText);
+
+        List<QuotationTbl> quotationTblList = new ArrayList<>();
+
+        for (Quotation q : quotationList) {
+
+            LocalDate date = q.getQuotationDate();
+            LocalDate validDate = q.getValidUntil();
+
+            DateTimeFormatter formatter
+                    = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+            String dateStr = date.format(formatter);
+            String validDateStr = validDate.format(formatter);
+
+            QuotationTbl qTbl = new QuotationTbl(
+                    q.getqNo(),
+                    getCustomerName(q.getCustomerId()),
+                    dateStr,
+                    validDateStr,
+                    q.getStatus(),
+                    String.valueOf(q.getTotalAmount())
+            );
+
+            quotationTblList.add(qTbl);
+        }
+
+        ObservableList<QuotationTbl> obList
+                = FXCollections.observableArrayList(quotationTblList);
+
+        quotationTbl.setItems(obList);
+    }
+
 }

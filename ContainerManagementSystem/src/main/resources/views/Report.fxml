@@ -38,7 +38,7 @@
                         <Insets top="20.0" />
                      </VBox.margin>
                      <children>
-                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button">
+                        <ToggleButton fx:id="salesReportBtn" mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button">
                            <toggleGroup>
                               <ToggleGroup fx:id="reportGroup" />
                            </toggleGroup>
@@ -62,7 +62,7 @@
                               </VBox>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                        <ToggleButton fx:id="invReportBtn" mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
                            <padding>
                               <Insets left="30.0" right="30.0" />
                            </padding>
@@ -83,7 +83,7 @@
                               </VBox>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                        <ToggleButton fx:id="purchaseReportBtn" mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
                            <padding>
                               <Insets left="30.0" right="30.0" />
                            </padding>
@@ -104,7 +104,7 @@
                               </VBox>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
+                        <ToggleButton fx:id="forecastBtn" mnemonicParsing="false" prefHeight="150.0" prefWidth="365.0" styleClass="custom-toggle-button" toggleGroup="$reportGroup">
                            <padding>
                               <Insets left="30.0" right="30.0" />
                            </padding>
@@ -155,7 +155,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <DatePicker prefHeight="50.0" prefWidth="760.0" promptText="DD/MM/YYYY" styleClass="custom-datepicker">
+                              <DatePicker fx:id="fromDatePicker" prefHeight="50.0" prefWidth="760.0" promptText="YYYY-MM-DD" styleClass="custom-datepicker">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>
@@ -169,7 +169,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <DatePicker prefHeight="50.0" prefWidth="760.0" promptText="DD/MM/YYYY" styleClass="custom-datepicker">
+                              <DatePicker fx:id="toDatePicker" prefHeight="50.0" prefWidth="760.0" promptText="YYYY-MM-DD" styleClass="custom-datepicker">
                                  <VBox.margin>
                                     <Insets top="7.0" />
                                  </VBox.margin>

@@ -32,15 +32,15 @@
                         <Insets bottom="30.0" />
                      </VBox.margin>
                   </HBox>
-                  <TableView prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="saleTbl" prefHeight="730.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
-                      <TableColumn prefWidth="151.66665649414062" text="Invoice No" />
-                        <TableColumn minWidth="0.0" prefWidth="250.0" text="Date" />
-                      <TableColumn prefWidth="300.0" text="Customer" />
-                        <TableColumn prefWidth="210.0" text="Total" />
-                        <TableColumn prefWidth="210.0" text="Paid" />
-                        <TableColumn prefWidth="210.0" text="Balance" />
-                        <TableColumn prefWidth="193.0" text="Status" />
+                      <TableColumn fx:id="colInvoice" prefWidth="151.66665649414062" text="Invoice No" />
+                        <TableColumn fx:id="colDate" minWidth="0.0" prefWidth="250.0" text="Date" />
+                      <TableColumn fx:id="colCustomer" prefWidth="300.0" text="Customer" />
+                        <TableColumn fx:id="colTotal" prefWidth="210.0" text="Total" />
+                        <TableColumn fx:id="colPaid" prefWidth="210.0" text="Paid" />
+                        <TableColumn fx:id="colBalance" prefWidth="210.0" text="Balance" />
+                        <TableColumn fx:id="colStatus" prefWidth="193.0" text="Status" />
                     </columns>
                      <VBox.margin>
                         <Insets />

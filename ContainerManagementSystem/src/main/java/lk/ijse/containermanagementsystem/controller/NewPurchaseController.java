@@ -516,7 +516,7 @@ public class NewPurchaseController implements Initializable {
         
         LocalDateTime dateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-        String refNo = dateTime.format(formatter);
+        String refNo = "SUP-"+dateTime.format(formatter);
         
         String refno = null;
         String query = "INSERT INTO supplier_payments ("

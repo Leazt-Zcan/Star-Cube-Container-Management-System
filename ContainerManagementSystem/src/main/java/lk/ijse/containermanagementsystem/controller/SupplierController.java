@@ -24,6 +24,7 @@ import javafx.scene.input.MouseEvent;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.Supplier;
+import lk.ijse.containermanagementsystem.model.table.PurchaseHistoryTbl;
 import lk.ijse.containermanagementsystem.model.table.SupplierTbl;
 
 public class SupplierController implements Initializable {
@@ -49,6 +50,12 @@ public class SupplierController implements Initializable {
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colContact.setCellValueFactory(new PropertyValueFactory<>("contactPerson"));
         colCountry.setCellValueFactory(new PropertyValueFactory<>("country"));
+        
+        colPo.setCellValueFactory(new PropertyValueFactory<>("poNo"));
+        colDate.setCellValueFactory(new PropertyValueFactory<>("date"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+        colPaid.setCellValueFactory(new PropertyValueFactory<>("paid"));
 
         loadSupplierTable();
     }
@@ -80,22 +87,22 @@ public class SupplierController implements Initializable {
     //========================= Purchase History Table =========================
 
     @FXML
-    private TableView<?> purchaseHistoryTable;
+    private TableView<PurchaseHistoryTbl> purchaseHistoryTable;
     
     @FXML
-    private TableColumn<?, ?> colDate;
+    private TableColumn<PurchaseHistoryTbl, String> colDate;
 
     @FXML
-    private TableColumn<?, ?> colPaid;
+    private TableColumn<PurchaseHistoryTbl, String> colPaid;
     
     @FXML
-    private TableColumn<?, ?> colPo;
+    private TableColumn<PurchaseHistoryTbl, String> colPo;
 
     @FXML
-    private TableColumn<?, ?> colStatus;
+    private TableColumn<PurchaseHistoryTbl, String> colStatus;
 
     @FXML
-    private TableColumn<?, ?> colTotal;
+    private TableColumn<PurchaseHistoryTbl, String> colTotal;
     
     @FXML
     private TextField searchSupplierText;
@@ -499,12 +506,21 @@ public class SupplierController implements Initializable {
     @FXML
     void clickGetSupplierInfo(MouseEvent event) {
         selectedSupplier = supplierTable.getSelectionModel().getSelectedItem();
+
+        if (selectedSupplier == null) {
+            return;
+        }
+
         supplierNameText.setText(selectedSupplier.getSupplier());
         supplierPhoneText.setText(selectedSupplier.getPhone());
         supplierEmailText.setText(selectedSupplier.getEmail());
         supplierAddressText.setText(selectedSupplier.getAddress());
         supplierContactNameText.setText(selectedSupplier.getContactPerson());
         supplierCountryText.setText(selectedSupplier.getCountry());
+
+        int supplierId = Integer.parseInt(selectedSupplier.getId());
+
+        loadPurchaseHistory(supplierId);
     }
 
     //========================= Reset =========================
@@ -516,6 +532,7 @@ public class SupplierController implements Initializable {
         supplierAddressText.setText("");
         supplierContactNameText.setText("");
         supplierCountryText.setText("");
+        purchaseHistoryTable.getItems().clear();
     }
     
     @FXML
@@ -523,6 +540,66 @@ public class SupplierController implements Initializable {
         cleanFields();
         if(selectedSupplier != null){
             selectedSupplier = null;
-        };
-    }           
+        }
+        supplierTable.getSelectionModel().clearSelection();
+    }   
+    
+    //========================= Load Purchase History =========================
+    public void loadPurchaseHistory(int supplierId) {
+
+        List<PurchaseHistoryTbl> purchaseList = new ArrayList<>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT po.po_no, po.order_date, po.status, "
+                    + "po.total_amount, "
+                    + "COALESCE(SUM(sp.amount), 0) AS paid_amount "
+                    + "FROM purchase_orders po "
+                    + "LEFT JOIN supplier_payments sp ON po.po_id = sp.po_id "
+                    + "WHERE po.supplier_id=? "
+                    + "GROUP BY po.po_id, po.po_no, po.order_date, "
+                    + "po.status, po.total_amount "
+                    + "ORDER BY po.order_date DESC, po.po_id DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, supplierId);
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                String poNo = result.getString("po_no");
+                String date = result.getString("order_date");
+                String status = result.getString("status");
+                String total = String.format("%.2f",
+                        result.getBigDecimal("total_amount"));
+                String paid = String.format("%.2f",
+                        result.getBigDecimal("paid_amount"));
+
+                PurchaseHistoryTbl purchase = new PurchaseHistoryTbl(
+                        poNo,
+                        date,
+                        status,
+                        total,
+                        paid
+                );
+
+                purchaseList.add(purchase);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Failed to load purchase history!");
+        }
+
+        ObservableList<PurchaseHistoryTbl> obList
+                = FXCollections.observableArrayList(purchaseList);
+
+        purchaseHistoryTable.setItems(obList);
+    }
 }

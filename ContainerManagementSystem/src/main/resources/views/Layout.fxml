@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -28,6 +29,40 @@
                         <Insets />
                      </HBox.margin>
                   </Text>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="850.0">
+                     <children>
+                        <Button mnemonicParsing="false" prefHeight="80.0" prefWidth="300.0" style="-fx-background-color: #2c2c2e;">
+                           <graphic>
+                              <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="220.0">
+                                       <children>
+                                          <Label fx:id="usernameText" text="Username" textFill="WHITE">
+                                             <font>
+                                                <Font name="Google Sans Bold" size="20.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="roleNameText" text="Role" textFill="#a2a2a2">
+                                             <font>
+                                                <Font name="Google Sans Regular" size="16.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets right="20.0" />
+                                       </padding>
+                                    </VBox>
+                                    <ImageView fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/user64.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </HBox>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
                </children>
             </HBox>
          </children>

@@ -43,7 +43,7 @@
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="containerNoText" prefHeight="50.0" promptText="SCC12345678" styleClass="custom-textfield">
+                              <TextField fx:id="containerNoText" prefHeight="50.0" promptText="SCC123456789012345" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="16.0" />
                                  </font>

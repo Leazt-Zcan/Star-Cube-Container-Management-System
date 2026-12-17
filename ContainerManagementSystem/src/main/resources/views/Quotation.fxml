@@ -62,11 +62,6 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="highlight-button" text="Convert to Sale" textFill="WHITE">
-                           <font>
-                              <Font name="Google Sans Bold" size="20.0" />
-                           </font>
-                        </Button>
                      </children>
                      <VBox.margin>
                         <Insets top="30.0" />
