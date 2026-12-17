@@ -24,7 +24,7 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="200.0" styleClass="nonhighlight-button" text="Refresh" textFill="WHITE">
+                        <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#clickRefreshBtn" prefHeight="50.0" prefWidth="200.0" styleClass="nonhighlight-button" text="Refresh" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>

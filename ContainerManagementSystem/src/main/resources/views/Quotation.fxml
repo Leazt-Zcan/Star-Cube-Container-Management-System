@@ -20,7 +20,7 @@
                      <children>
                         <VBox prefHeight="100.0" prefWidth="450.0">
                            <children>
-                              <TextField prefHeight="50.0" promptText="Search by Quotation no" styleClass="custom-textfield">
+                              <TextField fx:id="searchQuotaNo" onKeyTyped="#typeSearchQuotaNo" prefHeight="50.0" promptText="Search by Quotation no" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="20.0" />
                                  </font>
@@ -52,12 +52,12 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Mark Accepted" textFill="WHITE">
+                        <Button fx:id="acceptBtn" mnemonicParsing="false" onAction="#clickAcceptBtn" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Mark Accepted" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Mark Rejected" textFill="WHITE">
+                        <Button fx:id="rejectBtn" mnemonicParsing="false" onAction="#clickRejectBtn" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Mark Rejected" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>

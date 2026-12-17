@@ -104,7 +104,7 @@ public class Quotation {
 
     @Override
     public String toString() {
-        return "Quotation{" + "quotationId=" + quotationId + ", qNo=" + qNo + ", customerId=" + customerId + ", userId=" + userId + ", quotationDate=" + quotationDate + ", validUntil=" + validUntil + ", status=" + status + ", totalAmount=" + totalAmount + '}';
+        return qNo; 
     }
 
     

@@ -13,8 +13,10 @@ import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -372,6 +374,97 @@ public class InventoryController implements Initializable {
             
         } catch (SQLException e) {
             return null;
+        }
+    }
+    
+    //========================= Stock Refresh =========================
+    
+    @FXML
+    private Button refreshBtn;
+    
+    @FXML
+    void clickRefreshBtn(ActionEvent event) {
+        refreshInventory();
+    }
+    
+    public void refreshInventory(){
+        
+        String resetQuery = """
+            UPDATE inventory_stock
+            SET qty_on_hand = 0
+            """;
+
+        String refreshQuery = """
+            INSERT INTO inventory_stock
+            (category_id, condition_grade, qty_on_hand, reorder_level)
+
+            SELECT
+                category_id,
+                condition_grade,
+                COUNT(*) AS qty_on_hand,
+                0 AS reorder_level
+
+            FROM containers
+                              
+            WHERE status='Available' 
+
+            GROUP BY category_id, condition_grade
+
+            ON DUPLICATE KEY UPDATE
+                qty_on_hand = VALUES(qty_on_hand)
+            """;
+
+        Connection conn = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            conn.setAutoCommit(false);
+
+            try (Statement stmt = conn.createStatement()) {
+
+                stmt.executeUpdate(resetQuery);
+                stmt.executeUpdate(refreshQuery);
+
+            }
+
+            conn.commit();
+
+            loadStockTable();
+
+            Notify.showNotification(
+                    "Inventory Refreshed",
+                    "Inventory quantities have been updated successfully."
+            );
+
+        } catch (SQLException e) {
+
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+            }
+
+            e.printStackTrace();
+
+            Notify.showErrorNotification(
+                    "Refresh Failed",
+                    "Unable to refresh inventory."
+            );
+
+        } finally {
+
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+
         }
     }
 }

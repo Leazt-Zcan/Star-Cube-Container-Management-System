@@ -46,7 +46,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <TextField editable="false" prefHeight="50.0" promptText="Choose a folder" styleClass="custom-textfield">
+                        <TextField fx:id="folderPathText" editable="false" onMouseClicked="#clickChooseBackupFolder" prefHeight="50.0" promptText="Choose a folder" styleClass="custom-textfield">
                            <font>
                               <Font name="Google Sans Regular" size="16.0" />
                            </font>
@@ -84,7 +84,7 @@
                               <Font name="Google Sans Bold" size="16.0" />
                            </font>
                         </Label>
-                        <TextField editable="false" prefHeight="50.0" promptText="Choose a file" styleClass="custom-textfield">
+                        <TextField fx:id="sqlFilePathText" editable="false" onMouseClicked="#clickChooseRestoreFile" prefHeight="50.0" promptText="Choose a file" styleClass="custom-textfield">
                            <font>
                               <Font name="Google Sans Regular" size="16.0" />
                            </font>
@@ -114,13 +114,13 @@
                         <Insets bottom="10.0" />
                      </VBox.margin>
                   </Label>
-                  <TableView prefHeight="580.0" prefWidth="1540.0" styleClass="custom-table">
+                  <TableView fx:id="backupLogTbl" prefHeight="580.0" prefWidth="1540.0" styleClass="custom-table">
                     <columns>
-                      <TableColumn prefWidth="100.0" text="ID" />
-                      <TableColumn prefWidth="250.0" text="Date &amp; Time" />
-                        <TableColumn minWidth="0.0" prefWidth="250.0" text="Username" />
-                        <TableColumn prefWidth="670.0" text="File Path" />
-                        <TableColumn minWidth="0.0" prefWidth="250.0" text="Result" />
+                      <TableColumn fx:id="colId" prefWidth="100.0" text="ID" />
+                      <TableColumn fx:id="colDateTime" prefWidth="280.0" text="Date &amp; Time" />
+                        <TableColumn fx:id="colUsername" minWidth="0.0" prefWidth="220.0" text="Username" />
+                        <TableColumn fx:id="colPath" prefWidth="729.0" text="File Path" />
+                        <TableColumn fx:id="colResult" minWidth="0.0" prefWidth="191.0" text="Result" />
                     </columns>
                   </TableView>
                </children>
