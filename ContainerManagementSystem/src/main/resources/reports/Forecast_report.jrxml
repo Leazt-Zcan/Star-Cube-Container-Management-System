@@ -1,0 +1,215 @@
+<!-- JasperReports 7.0.8 / Jaspersoft Studio. Based on the supplied inventory report. -->
+<jasperReport name="Forecast_report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="NoDataSection" summaryWithPageHeaderAndFooter="true" uuid="5f33541a-3b9c-4252-8491-8671216646c7">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SCCTrading"/>
+	<parameter name="GEN_BY" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[WITH month_bounds AS (
+    SELECT CAST(DATE_FORMAT(CURDATE(), '%Y-%m-01') AS DATE) AS forecast_start
+),
+history AS (
+    SELECT DATE_SUB(forecast_start, INTERVAL 3 MONTH) AS history_start,
+           forecast_start
+    FROM month_bounds
+),
+historical_sales AS (
+    SELECT s.sale_id, s.total_amount
+    FROM sales s
+    CROSS JOIN history h
+    WHERE s.sale_date >= h.history_start
+      AND s.sale_date < h.forecast_start
+),
+revenue AS (
+    SELECT COALESCE(SUM(total_amount), 0) AS historical_revenue,
+           COUNT(*) AS historical_sales_count
+    FROM historical_sales
+),
+sold_items AS (
+    SELECT ct.category_id
+    FROM historical_sales hs
+    INNER JOIN sale_items si ON si.sale_id = hs.sale_id
+    INNER JOIN containers ct ON ct.container_id = si.container_id
+),
+category_demand AS (
+    SELECT category_id, COUNT(*) AS historical_units
+    FROM sold_items
+    GROUP BY category_id
+),
+overall_demand AS (
+    SELECT COUNT(*) AS total_units FROM sold_items
+)
+SELECT
+    CONCAT(DATE_FORMAT(h.history_start, '%b %Y'), ' - ',
+           DATE_FORMAT(DATE_SUB(h.forecast_start, INTERVAL 1 MONTH), '%b %Y')) AS history_month,
+    DATE_FORMAT(h.forecast_start, '%M %Y') AS forecast_month,
+    r.historical_sales_count,
+    r.historical_revenue,
+    CAST(r.historical_revenue / 3.0 AS DECIMAL(24, 6)) AS forecast_revenue,
+    d.total_units AS historical_total_units,
+    CAST(d.total_units / 3.0 AS DECIMAL(20, 6)) AS forecast_total_units,
+    COALESCE(cc.category_name, 'No categories configured') AS category_name,
+    COALESCE(cd.historical_units, 0) AS historical_category_units,
+    CAST(COALESCE(cd.historical_units, 0) / 3.0 AS DECIMAL(20, 6)) AS forecast_category_units,
+    CAST(CASE WHEN d.total_units = 0 THEN 0
+        ELSE COALESCE(cd.historical_units, 0) / d.total_units END
+        AS DECIMAL(12, 6)) AS demand_share
+FROM history h
+CROSS JOIN revenue r
+CROSS JOIN overall_demand d
+LEFT JOIN container_categories cc ON 1 = 1
+LEFT JOIN category_demand cd ON cd.category_id = cc.category_id
+ORDER BY forecast_category_units DESC, category_name]]></query>
+	<field name="history_month" class="java.lang.String"/>
+	<field name="forecast_month" class="java.lang.String"/>
+	<field name="historical_sales_count" class="java.lang.Long"/>
+	<field name="historical_revenue" class="java.math.BigDecimal"/>
+	<field name="forecast_revenue" class="java.math.BigDecimal"/>
+	<field name="historical_total_units" class="java.lang.Long"/>
+	<field name="forecast_total_units" class="java.math.BigDecimal"/>
+	<field name="category_name" class="java.lang.String"/>
+	<field name="historical_category_units" class="java.lang.Long"/>
+	<field name="forecast_category_units" class="java.math.BigDecimal"/>
+	<field name="demand_share" class="java.math.BigDecimal"/>
+	<title height="269" splitType="Stretch">
+		<element kind="staticText" uuid="da8cd810-d9f5-4510-99ef-60132cd82101" x="10" y="0" width="535" height="30" fontName="Inter" fontSize="20.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[FORECAST REPORT]]></text>
+		</element>
+		<element kind="staticText" uuid="18d546c6-02ce-493a-97dc-73068154f7f1" x="10" y="30" width="535" height="23" fontName="Inter" fontSize="10.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[STARCUBE CONTAINERS]]></text>
+		</element>
+		<element kind="line" uuid="530c0e58-e21f-4c8b-ab02-619ea3510fec" x="10" y="60" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="textField" uuid="05bb3cb7-9002-4bb9-b50b-8e9c7e9c98ed" x="10" y="66" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" blankWhenNull="true">
+			<expression><![CDATA["Historical period: " + $F{history_month}]]></expression>
+		</element>
+		<element kind="textField" uuid="ab36bbde-e286-465b-853b-215a674438a7" x="280" y="66" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" blankWhenNull="true" bold="true" hTextAlign="Right">
+			<expression><![CDATA["Forecast period: " + $F{forecast_month}]]></expression>
+		</element>
+		<element kind="staticText" uuid="8489de47-6cbe-4dec-9ac6-68f406eefb27" x="10" y="87" width="535" height="17" fontName="Inter" fontSize="9.0" vTextAlign="Middle">
+			<text><![CDATA[Method: 3-month moving average (last three completed calendar months).]]></text>
+		</element>
+		<element kind="staticText" uuid="e6732841-6efc-4bb5-90b5-d45a4db3486b" x="10" y="107" width="535" height="23" fontName="Inter" fontSize="13.0" vTextAlign="Middle" bold="true">
+			<text><![CDATA[1. Sales Revenue Forecast (AED)]]></text>
+		</element>
+		<element kind="staticText" uuid="e5a0ef1e-bafa-4bf4-8b83-64e21b2180ee" x="10" y="132" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Previous 3 Months (Total)]]></text>
+		</element>
+		<element kind="staticText" uuid="fd9d8243-cef4-4fcb-a98f-a2e889d770e8" x="280" y="132" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Forecast Month (Average)]]></text>
+		</element>
+		<element kind="textField" uuid="10181be6-482a-4892-b7f1-9301b478755d" x="10" y="151" width="265" height="27" fontName="Inter" fontSize="19.0" vTextAlign="Middle" blankWhenNull="true" pattern="#,##0.00" hTextAlign="Center" textAdjust="ScaleFont">
+			<expression><![CDATA[$F{historical_revenue}]]></expression>
+		</element>
+		<element kind="textField" uuid="06c49596-4db5-4f20-8792-c9a35a66888a" x="280" y="151" width="265" height="27" fontName="Inter" fontSize="19.0" vTextAlign="Middle" blankWhenNull="true" pattern="#,##0.00" bold="true" hTextAlign="Center" textAdjust="ScaleFont">
+			<expression><![CDATA[$F{forecast_revenue}]]></expression>
+		</element>
+		<element kind="line" uuid="64bd0e2a-4f0f-4ae3-9883-61005c97aa57" x="10" y="181" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="staticText" uuid="78b95709-a676-42fd-9525-ddcb144a1f10" x="10" y="187" width="535" height="23" fontName="Inter" fontSize="13.0" vTextAlign="Middle" bold="true">
+			<text><![CDATA[2. Container Demand Forecast (Units)]]></text>
+		</element>
+		<element kind="staticText" uuid="b37cf204-7001-49ed-bf6c-b3e6d42fcb31" x="10" y="212" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Containers Sold in Last 3 Months]]></text>
+		</element>
+		<element kind="staticText" uuid="bb688bdc-982b-435e-b2f4-8f189de01d1a" x="280" y="212" width="265" height="18" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Projected Monthly Demand]]></text>
+		</element>
+		<element kind="textField" uuid="09286034-e2ad-46c6-bc05-24e34d431724" x="10" y="231" width="265" height="27" fontName="Inter" fontSize="19.0" vTextAlign="Middle" blankWhenNull="true" pattern="#,##0" hTextAlign="Center">
+			<expression><![CDATA[$F{historical_total_units}]]></expression>
+		</element>
+		<element kind="textField" uuid="32bd1c9c-0fc7-483a-8892-d52980d10423" x="280" y="231" width="265" height="27" fontName="Inter" fontSize="19.0" vTextAlign="Middle" blankWhenNull="true" pattern="#,##0.00" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$F{forecast_total_units}]]></expression>
+		</element>
+		<element kind="line" uuid="b0fa11e6-bf60-4945-8bbc-c53f2f2155c7" x="10" y="261" width="535" height="1" forecolor="#C8C8C8"/>
+	</title>
+	<pageHeader height="41" splitType="Stretch">
+		<element kind="staticText" uuid="23724694-4775-43d5-b836-b321dfc1cc4a" x="10" y="0" width="535" height="22" fontName="Inter" fontSize="13.0" vTextAlign="Middle" bold="true">
+			<text><![CDATA[3. Category Demand Forecast]]></text>
+		</element>
+		<element kind="textField" uuid="6990c27b-b4f7-4e2d-8a58-018db077f290" x="10" y="24" width="535" height="15" fontName="Inter" fontSize="9.0" vTextAlign="Middle" blankWhenNull="true">
+			<expression><![CDATA["Projected monthly demand for " + $F{forecast_month} + " (average units)"]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="29" splitType="Stretch">
+		<element kind="staticText" uuid="3de283d9-7a67-42e9-ac39-22182a3f9378" x="10" y="0" width="250" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Left">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Container Category]]></text>
+		</element>
+		<element kind="staticText" uuid="e2ebe7f1-5c7d-47ae-ae74-2b2614b9c4d6" x="260" y="0" width="90" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Last 3 Months
+Sold]]></text>
+		</element>
+		<element kind="staticText" uuid="ad2e3bf4-4b13-4e01-8ac5-dbd73d1c56fc" x="350" y="0" width="100" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Forecast
+Units / Month]]></text>
+		</element>
+		<element kind="staticText" uuid="8f5f0d5a-cb2d-4a11-aafb-23bd1735cebc" x="450" y="0" width="95" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Demand
+Share]]></text>
+		</element>
+		<element kind="line" uuid="140d5964-077b-4d21-85d2-046c74e8b333" x="10" y="27" width="535" height="1" forecolor="#C8C8C8"/>
+	</columnHeader>
+	<detail>
+		<band height="28" splitType="Prevent">
+			<element kind="textField" uuid="f757b6ce-efcd-4601-922d-4195a9dccadc" x="10" y="0" width="250" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Left" textAdjust="ScaleFont">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{category_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="34a32eef-5585-4fb9-a5c1-f07489d0167c" x="260" y="0" width="90" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{historical_category_units}]]></expression>
+			</element>
+			<element kind="textField" uuid="f22651e8-63fc-4998-a9e5-512a7b7fc0ad" x="350" y="0" width="100" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0.00">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{forecast_category_units}]]></expression>
+			</element>
+			<element kind="textField" uuid="c926efc6-0369-4783-8124-c4c6186ea88a" x="450" y="0" width="95" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="0.0%">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{demand_share}]]></expression>
+			</element>
+			<element kind="line" uuid="3930a7ee-d35f-42f8-9816-b33480b79b59" x="10" y="27" width="535" height="1" forecolor="#C8C8C8"/>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="79c2eaa5-754a-4797-bd31-6482d09acd96" x="10" y="2" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="textField" uuid="185199e9-313c-49f4-8735-52a82329f33a" x="10" y="5" width="250" height="20" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" textAdjust="ScaleFont">
+			<expression><![CDATA["Generated by: " + ($P{GEN_BY} == null ? "N/A" : $P{GEN_BY})]]></expression>
+		</element>
+		<element kind="textField" uuid="63bcb489-6524-4743-8962-2d87a816335c" x="260" y="5" width="190" height="20" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" pattern="dd-MM-yyyy | HH:mm:ss" hTextAlign="Right">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="5c22e34d-4a7a-4751-b3b1-d52b27eac82c" x="450" y="5" width="95" height="20" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="96" splitType="Prevent">
+		<element kind="line" uuid="c8e0cba7-62c0-4f2c-b38f-9352fd1da03e" x="10" y="6" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="staticText" uuid="9ea00ad8-3377-4543-99bc-f9b28c03ebab" x="10" y="10" width="250" height="20" fontName="Inter" fontSize="10.0" vTextAlign="Middle" bold="true">
+			<text><![CDATA[TOTAL PROJECTED DEMAND]]></text>
+		</element>
+		<element kind="textField" uuid="7e0c18c9-fcdf-4a8a-917c-d1f9c4558a43" x="260" y="10" width="195" height="20" fontName="Inter" fontSize="11.0" vTextAlign="Middle" blankWhenNull="true" bold="true" hTextAlign="Right" pattern="#,##0.00">
+			<box leftPadding="2" rightPadding="2"/>
+			<expression><![CDATA[$F{forecast_total_units}]]></expression>
+		</element>
+		<element kind="textField" uuid="03eb8bf9-194f-495d-a8b6-7fe5e9b74677" x="455" y="10" width="90" height="20" fontName="Inter" fontSize="10.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" bold="true">
+			<box leftPadding="2" rightPadding="2"/>
+			<expression><![CDATA[$F{forecast_total_units}.signum() == 0 ? "0.0%" : "100.0%"]]></expression>
+		</element>
+		<element kind="line" uuid="58c3d39d-b414-4beb-8afb-8973ed674faa" x="10" y="32" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="textField" uuid="1bdf7590-090e-4db1-bd1e-09e3b1a15aa3" x="10" y="35" width="535" height="18" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" textAdjust="ScaleFont">
+			<expression><![CDATA[$F{historical_sales_count}.longValue() == 0L ? "No sales recorded in the last three complete months; forecasts are zero." : "Forecast = total sales or units in the last three completed months divided by 3."]]></expression>
+		</element>
+		<element kind="staticText" uuid="0ec6494c-9da2-4a3e-ac88-aa3f4886d50e" x="10" y="55" width="535" height="34" fontName="Inter" fontSize="8.5" vTextAlign="Top">
+			<text><![CDATA[Months with no sales count as zero. The current partial month is excluded. Fractional units are average estimates; displayed category totals may differ slightly due to rounding.]]></text>
+		</element>
+	</summary>
+	<noData height="90" splitType="Stretch">
+		<element kind="staticText" uuid="59f3ffe6-1e84-4515-be50-ba2fcc70ab92" x="10" y="0" width="535" height="32" fontName="Inter" fontSize="20.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[FORECAST REPORT]]></text>
+		</element>
+		<element kind="line" uuid="e19e97db-0a2e-438b-a67d-32e00a8ad98f" x="10" y="35" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="staticText" uuid="146a8a72-1b1c-44c9-b8fa-3eba6bfd1b8f" x="10" y="40" width="535" height="32" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[No forecast data available.]]></text>
+		</element>
+	</noData>
+</jasperReport>

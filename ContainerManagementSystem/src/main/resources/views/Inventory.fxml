@@ -19,14 +19,19 @@
                <children>
                   <HBox prefHeight="100.0" prefWidth="740.0" spacing="20.0">
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="300.0" styleClass="highlight-button" text="Adjust Reorder Level" textFill="WHITE">
+                        <TextField fx:id="newLevelText" prefHeight="50.0" prefWidth="200.0" promptText="New Reorder Level" styleClass="custom-textfield">
+                           <font>
+                              <Font name="Google Sans Regular" size="20.0" />
+                           </font>
+                        </TextField>
+                        <Button fx:id="okBtn" mnemonicParsing="false" onAction="#clickOkBtn" prefHeight="50.0" prefWidth="50.0" styleClass="nonhighlight-button" text="✓" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#clickRefreshBtn" prefHeight="50.0" prefWidth="200.0" styleClass="nonhighlight-button" text="Refresh" textFill="WHITE">
+                        <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#clickRefreshBtn" prefHeight="50.0" prefWidth="50.0" styleClass="nonhighlight-button" text="⟲" textFill="WHITE">
                            <font>
-                              <Font name="Google Sans Bold" size="20.0" />
+                              <Font name="Google Sans Bold" size="22.0" />
                            </font>
                         </Button>
                      </children>
@@ -36,7 +41,7 @@
                   </HBox>
                   <VBox prefHeight="100.0" prefWidth="800.0">
                      <children>
-                        <TextField prefHeight="50.0" promptText="Filter by category" styleClass="custom-textfield">
+                        <TextField fx:id="searchText" onKeyTyped="#typeSearchText" prefHeight="50.0" promptText="Filter by category" styleClass="custom-textfield">
                            <font>
                               <Font name="Google Sans Regular" size="20.0" />
                            </font>

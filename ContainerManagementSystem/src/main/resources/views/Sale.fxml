@@ -20,7 +20,7 @@
                      <children>
                         <VBox prefHeight="100.0" prefWidth="450.0">
                            <children>
-                              <TextField prefHeight="50.0" promptText="Search by Invoice No" styleClass="custom-textfield">
+                              <TextField fx:id="searchText" onKeyTyped="#typeSearchText" prefHeight="50.0" promptText="Search by Invoice No" styleClass="custom-textfield">
                                  <font>
                                     <Font name="Google Sans Regular" size="20.0" />
                                  </font>
@@ -58,7 +58,7 @@
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Print Invoice" textFill="WHITE">
+                        <Button fx:id="printInvoiceBtn" mnemonicParsing="false" onAction="#clickPrintInvoiceBtn" prefHeight="50.0" prefWidth="220.0" styleClass="nonhighlight-button" text="Print Invoice" textFill="WHITE">
                            <font>
                               <Font name="Google Sans Bold" size="20.0" />
                            </font>

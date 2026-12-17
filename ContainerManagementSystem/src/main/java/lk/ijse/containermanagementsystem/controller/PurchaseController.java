@@ -621,6 +621,101 @@ public class PurchaseController implements Initializable {
 
     @FXML
     void typeSearchText(KeyEvent event) {
+        String text = searchText.getText().trim();
 
+        if (text.isEmpty()) {
+            loadPurchaseTable();
+        } else {
+            loadSearchPurchaseTable(text);
+        }
     }
+    
+    public List<PurchaseOrder> searchPurchaseOrders(String searchText) {
+
+        List<PurchaseOrder> poList = new ArrayList<>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT * FROM purchase_orders "
+                    + "WHERE po_no LIKE ? "
+                    + "ORDER BY po_id DESC";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, "%" + searchText + "%");
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                int poId = result.getInt("po_id");
+                String poNo = result.getString("po_no");
+                int supplierId = result.getInt("supplier_id");
+                int userId = result.getInt("user_id");
+
+                LocalDate orderDate = result.getObject("order_date", LocalDate.class);
+
+                String status = result.getString("status");
+                double totalAmount = result.getDouble("total_amount");
+
+                PurchaseOrder po = new PurchaseOrder(
+                        poId,
+                        poNo,
+                        supplierId,
+                        userId,
+                        orderDate,
+                        status,
+                        totalAmount
+                );
+
+                poList.add(po);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            Notify.showErrorNotification("Error", "Something went wrong!");
+        }
+
+        return poList;
+    }
+    
+    public void loadSearchPurchaseTable(String searchText) {
+
+        List<PurchaseOrder> poList = searchPurchaseOrders(searchText);
+
+        List<PurchaseTbl> poTblList = new ArrayList<>();
+
+        for (PurchaseOrder po : poList) {
+
+            LocalDate date = po.getOrderDate();
+
+            DateTimeFormatter formatter
+                    = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+            String dateStr = date.format(formatter);
+
+            PurchaseTbl poTbl = new PurchaseTbl(
+                    po.getPoNo(),
+                    getSupplierName(po.getSupplierId()),
+                    dateStr,
+                    po.getStatus(),
+                    String.valueOf(po.getTotalAmount()),
+                    String.valueOf(getPaidAmount(po.getPoId()))
+            );
+
+            poTblList.add(poTbl);
+        }
+
+        ObservableList<PurchaseTbl> obList
+                = FXCollections.observableArrayList(poTblList);
+
+        purchaseTbl.setItems(obList);
+    }
+
 }
+
+

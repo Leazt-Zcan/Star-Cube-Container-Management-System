@@ -1,0 +1,228 @@
+<!-- JasperReports 7.0.8 / Jaspersoft Studio. Based on the supplied inventory report. -->
+<jasperReport name="Sales_report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="NoDataSection" summaryWithPageHeaderAndFooter="true" uuid="330d15bb-4aaa-425f-bd87-facb976e38a3">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SCCTrading"/>
+	<parameter name="GEN_BY" class="java.lang.String"/>
+	<parameter name="START_DATE" class="java.sql.Date"/>
+	<parameter name="END_DATE" class="java.sql.Date"/>
+	<query language="SQL"><![CDATA[SELECT
+    s.sale_id,
+    s.invoice_no,
+    s.sale_date,
+    c.customer_name,
+    COALESCE(si.container_count, 0) AS container_count,
+    s.discount,
+    s.total_amount,
+    COALESCE(p.paid_amount, 0) AS paid_amount,
+    s.total_amount - COALESCE(p.paid_amount, 0) AS balance,
+    s.payment_status
+FROM sales s
+INNER JOIN customers c ON c.customer_id = s.customer_id
+LEFT JOIN (
+    SELECT sale_id, COUNT(*) AS container_count
+    FROM sale_items
+    GROUP BY sale_id
+) si ON si.sale_id = s.sale_id
+LEFT JOIN (
+    SELECT sale_id, SUM(amount) AS paid_amount
+    FROM customer_payments
+    GROUP BY sale_id
+) p ON p.sale_id = s.sale_id
+WHERE s.sale_date BETWEEN $P{START_DATE} AND $P{END_DATE}
+ORDER BY s.sale_date, s.sale_id]]></query>
+	<field name="sale_id" class="java.lang.Integer"/>
+	<field name="invoice_no" class="java.lang.String"/>
+	<field name="sale_date" class="java.sql.Date"/>
+	<field name="customer_name" class="java.lang.String"/>
+	<field name="container_count" class="java.lang.Long"/>
+	<field name="discount" class="java.math.BigDecimal"/>
+	<field name="total_amount" class="java.math.BigDecimal"/>
+	<field name="paid_amount" class="java.math.BigDecimal"/>
+	<field name="balance" class="java.math.BigDecimal"/>
+	<field name="payment_status" class="java.lang.String"/>
+	<variable name="TOTAL_UNITS" calculation="Sum" class="java.lang.Long">
+		<expression><![CDATA[$F{container_count}]]></expression>
+		<initialValueExpression><![CDATA[0L]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_DISCOUNTS" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{discount}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_REVENUE" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{total_amount}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_PAID" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{paid_amount}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_BALANCE" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{balance}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<title height="66" splitType="Stretch">
+		<element kind="staticText" uuid="50e475a1-632e-48d5-a6d4-45b8d79eb522" x="10" y="0" width="535" height="30" fontName="Inter" fontSize="20.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[SALES REPORT]]></text>
+		</element>
+		<element kind="staticText" uuid="5de3cf5b-15ac-4d4e-8472-b0304a41b923" x="10" y="30" width="535" height="23" fontName="Inter" fontSize="10.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[STARCUBE CONTAINERS]]></text>
+		</element>
+		<element kind="line" uuid="6d9df35b-5180-49c9-9954-0004f9de59fd" x="10" y="60" width="535" height="1" forecolor="#C8C8C8"/>
+	</title>
+	<pageHeader height="62" splitType="Stretch">
+		<element kind="textField" uuid="e0a1a734-fb29-4126-aded-af48c507c8b4" x="10" y="2" width="330" height="19" fontName="Inter" fontSize="9.0" vTextAlign="Middle" blankWhenNull="true">
+			<expression><![CDATA["Period: " + new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{START_DATE}) + " to " + new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{END_DATE})]]></expression>
+		</element>
+		<element kind="textField" uuid="5f8ae2d3-7ae2-4b2b-b824-d41db8a2bb3c" x="340" y="2" width="205" height="19" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" pattern="dd-MM-yyyy | HH:mm:ss" hTextAlign="Right">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="dcae10ba-37aa-4e67-88ab-ce5947ae7700" x="10" y="27" width="535" height="22" fontName="Inter" fontSize="14.0" vTextAlign="Middle">
+			<text><![CDATA[Sales Details]]></text>
+		</element>
+		<element kind="staticText" uuid="a5b3272e-e946-4858-9025-978561e51f78" x="10" y="49" width="535" height="12" fontName="Inter" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[Amounts in AED | Payments reflect all payments recorded to date.]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="29" splitType="Stretch">
+		<element kind="staticText" uuid="f5b199c4-8e32-48e6-ab30-5c3e4486fdd0" x="10" y="0" width="70" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Left">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Invoice No.]]></text>
+		</element>
+		<element kind="staticText" uuid="a73b4a4a-e15a-470e-bd9c-f3ce15f7e408" x="80" y="0" width="56" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Center">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Date]]></text>
+		</element>
+		<element kind="staticText" uuid="428b49fe-507d-4ab6-9e0e-f4c2b8650503" x="136" y="0" width="98" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Left">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Customer]]></text>
+		</element>
+		<element kind="staticText" uuid="5ac3e450-1f27-4d75-80f5-d00ce869d3bc" x="234" y="0" width="30" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Units]]></text>
+		</element>
+		<element kind="staticText" uuid="fe28e1a8-ba66-477c-ba45-7cb577ad2d37" x="264" y="0" width="79" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Total]]></text>
+		</element>
+		<element kind="staticText" uuid="74bb4a53-f7e9-4d6e-9835-372df7c9cc9f" x="343" y="0" width="75" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Paid]]></text>
+		</element>
+		<element kind="staticText" uuid="cb8b05f3-def8-4f94-99d9-064403a14089" x="418" y="0" width="79" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Right">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Balance]]></text>
+		</element>
+		<element kind="staticText" uuid="b85f1cb4-523d-426b-a7f4-51bb7db555da" x="497" y="0" width="48" height="26" fontName="Inter" fontSize="8.0" vTextAlign="Middle" bold="true" hTextAlign="Center">
+			<box leftPadding="2" rightPadding="2"/>
+			<text><![CDATA[Payment
+Status]]></text>
+		</element>
+		<element kind="line" uuid="1392926d-d33d-4a5e-9d7b-1c44196d1cf4" x="10" y="27" width="535" height="1" forecolor="#C8C8C8"/>
+	</columnHeader>
+	<detail>
+		<band height="28" splitType="Prevent">
+			<element kind="textField" uuid="8a1d2d02-af6f-4c08-a9c2-b91a1cfdfd32" x="10" y="0" width="70" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Left" textAdjust="ScaleFont">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{invoice_no}]]></expression>
+			</element>
+			<element kind="textField" uuid="6c5a7cb2-ee28-4478-8a20-cbcec12ca1be" x="80" y="0" width="56" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" textAdjust="ScaleFont" pattern="dd-MM-yyyy">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{sale_date}]]></expression>
+			</element>
+			<element kind="textField" uuid="ab2fd04b-1191-46e7-b023-8e5a937e1729" x="136" y="0" width="98" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Left" textAdjust="ScaleFont">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{customer_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="3c069f17-1dcf-48b9-af4a-4bd3f1820e92" x="234" y="0" width="30" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{container_count}]]></expression>
+			</element>
+			<element kind="textField" uuid="2302ff3a-2e4a-49f5-8ca9-d4c707531750" x="264" y="0" width="79" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0.00">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{total_amount}]]></expression>
+			</element>
+			<element kind="textField" uuid="42ed355d-0428-4816-ba20-2d3f1f0d2acb" x="343" y="0" width="75" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0.00">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{paid_amount}]]></expression>
+			</element>
+			<element kind="textField" uuid="52f6cd92-4aa8-48be-a005-f5eeedf9480a" x="418" y="0" width="79" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right" textAdjust="ScaleFont" pattern="#,##0.00">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{balance}]]></expression>
+			</element>
+			<element kind="textField" uuid="c9653e46-8484-49f0-81f3-91e9fec081dc" x="497" y="0" width="48" height="26" fontName="Inter" fontSize="8.5" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" textAdjust="ScaleFont">
+				<box leftPadding="2" rightPadding="2"/>
+				<expression><![CDATA[$F{payment_status}]]></expression>
+			</element>
+			<element kind="line" uuid="97cef335-97a8-4b88-b83d-1c998fc8621b" x="10" y="27" width="535" height="1" forecolor="#C8C8C8"/>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="97933e3b-2818-40bb-bf07-1140da1b1269" x="10" y="2" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="textField" uuid="8470b48a-538d-461d-8faa-87d9c0e3a739" x="10" y="5" width="400" height="20" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" textAdjust="ScaleFont">
+			<expression><![CDATA["Generated by: " + ($P{GEN_BY} == null ? "N/A" : $P{GEN_BY})]]></expression>
+		</element>
+		<element kind="textField" uuid="991bad9f-e2dd-48ae-9d3b-79bc1b8c8d1a" x="410" y="5" width="135" height="20" fontName="Inter" fontSize="8.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="150" splitType="Prevent">
+		<element kind="line" uuid="b0817d9b-865a-45dd-af70-9e69ddd268a4" x="10" y="8" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="staticText" uuid="249c2a6d-179b-41e2-b690-08190c1952af" x="10" y="15" width="535" height="20" fontName="Inter" fontSize="13.0" vTextAlign="Middle" bold="true">
+			<text><![CDATA[Sales Summary]]></text>
+		</element>
+		<element kind="staticText" uuid="97c01fa2-790a-4470-99b8-4a8c5509c14e" x="10" y="39" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Total Sales]]></text>
+		</element>
+		<element kind="textField" uuid="ca670b65-abc8-4464-8103-af7cf3b33e42" x="10" y="55" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{REPORT_COUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="5b3cfc2a-29f4-4eaa-b5df-dd2033862594" x="188" y="39" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Containers Sold]]></text>
+		</element>
+		<element kind="textField" uuid="ad515277-7295-4242-8357-eeb796ff28ac" x="188" y="55" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{TOTAL_UNITS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="63a4c1ff-7090-42ed-b8b5-3cc6538a54bc" x="366" y="39" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Total Discounts]]></text>
+		</element>
+		<element kind="textField" uuid="0575b30a-b41b-415a-9ea6-7eae119528d4" x="366" y="55" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0.00" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{TOTAL_DISCOUNTS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="d7310a5b-61b7-4916-a772-8d855d6de8ef" x="10" y="86" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Sales Revenue]]></text>
+		</element>
+		<element kind="textField" uuid="e32182a3-043e-4d25-bbc7-31c3c0e6dc85" x="10" y="102" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0.00" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{TOTAL_REVENUE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="29feb4a2-8788-4fb8-af71-8650036e3bb2" x="188" y="86" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Amount Paid]]></text>
+		</element>
+		<element kind="textField" uuid="65797675-4538-472f-935c-ee89f14687b8" x="188" y="102" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0.00" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{TOTAL_PAID}]]></expression>
+		</element>
+		<element kind="staticText" uuid="422b265f-3810-4c01-9b0f-4faad056be3c" x="366" y="86" width="178" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[Outstanding Balance]]></text>
+		</element>
+		<element kind="textField" uuid="ab43ee4f-477f-48ca-9c64-4143e6746cbc" x="366" y="102" width="178" height="27" fontName="Inter" fontSize="17.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center" bold="true" pattern="#,##0.00" textAdjust="ScaleFont">
+			<expression><![CDATA[$V{TOTAL_BALANCE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="77165bae-ddf9-4076-b29b-1f23c8113d70" x="10" y="133" width="535" height="15" fontName="Inter" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[Revenue uses recorded invoice totals after discounts.]]></text>
+		</element>
+	</summary>
+	<noData height="105" splitType="Stretch">
+		<element kind="staticText" uuid="3335e46e-06b0-4ce7-9dc8-aeeaf5bf8586" x="10" y="0" width="535" height="30" fontName="Inter" fontSize="20.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[SALES REPORT]]></text>
+		</element>
+		<element kind="staticText" uuid="ff8b0a0b-749f-438b-a9bb-5c1fcdf1c798" x="10" y="30" width="535" height="16" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[STARCUBE CONTAINERS]]></text>
+		</element>
+		<element kind="line" uuid="92653e58-e10d-4804-b693-5bdf05c1f402" x="10" y="50" width="535" height="1" forecolor="#C8C8C8"/>
+		<element kind="textField" uuid="7df9c3b8-560f-4168-b98c-2ced5385722d" x="10" y="55" width="535" height="20" fontName="Inter" fontSize="9.0" vTextAlign="Middle" blankWhenNull="true" hTextAlign="Center">
+			<expression><![CDATA["Period: " + new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{START_DATE}) + " to " + new java.text.SimpleDateFormat("dd-MM-yyyy").format($P{END_DATE})]]></expression>
+		</element>
+		<element kind="staticText" uuid="73539fd8-3866-47a9-b10a-3b321014f3eb" x="10" y="78" width="535" height="24" fontName="Inter" fontSize="9.0" vTextAlign="Middle" hTextAlign="Center">
+			<text><![CDATA[No records found for the selected date range.]]></text>
+		</element>
+	</noData>
+</jasperReport>

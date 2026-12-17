@@ -21,7 +21,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyEvent;
 import lk.ijse.containermanagementsystem.controller.helper.Notify;
 import lk.ijse.containermanagementsystem.db.DBConnection;
 import lk.ijse.containermanagementsystem.model.InventoryStock;
@@ -40,6 +42,26 @@ public class InventoryController implements Initializable {
         colQty.setCellValueFactory(new PropertyValueFactory<>("qty"));
         colReorderLevel.setCellValueFactory(new PropertyValueFactory<>("reOrder"));
         loadStockTable();
+        
+        newLevelText.setDisable(true);
+        okBtn.setDisable(true);
+
+        stockTable.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+                    if (newValue != null) {
+                        newLevelText.setDisable(false);
+                        okBtn.setDisable(false);
+
+                        newLevelText.setText(String.valueOf(newValue.getReOrder()));
+                    } else {
+                        newLevelText.setDisable(true);
+                        okBtn.setDisable(true);
+
+                        newLevelText.clear();
+                    }
+                });
+        
         //=========================
         
         colAlert.setCellFactory(col -> new TableCell<StockTbl, Void>(){
@@ -466,5 +488,168 @@ public class InventoryController implements Initializable {
             }
 
         }
+    }
+    
+    // ==================== Adjust Reorder Levels ====================
+    
+    @FXML
+    private TextField newLevelText;
+
+    @FXML
+    private Button okBtn;
+    
+    @FXML
+    void clickOkBtn(ActionEvent event) {
+        StockTbl selectedStock = stockTable.getSelectionModel().getSelectedItem();
+
+        if (selectedStock == null) {
+            return;
+        }
+
+        if (!newLevelText.getText().matches("^[0-9]+$")) {
+            Notify.showErrorNotification("Invalid Input", "Enter a valid reorder level!");
+            return;
+        }
+
+        int id = Integer.parseInt(selectedStock.getId());
+        int newLevel = Integer.parseInt(newLevelText.getText());
+
+        updateReorderLevel(id, newLevel);
+    }
+    
+    public void updateReorderLevel(int id, int newLevel) {
+
+        try {
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "UPDATE inventory_stock "
+                    + "SET reorder_level = ? "
+                    + "WHERE stock_id = ?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, newLevel);
+            pstmt.setInt(2, id);
+
+            int result = pstmt.executeUpdate();
+
+            pstmt.close();
+
+            if (result > 0) {
+                loadStockTable();
+
+                stockTable.getSelectionModel().clearSelection();
+
+                Notify.showNotification("Success", "Reorder level updated successfully!");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+            Notify.showErrorNotification("Error", "Unable to update reorder level!");
+        }
+    }
+
+    
+    // ==================== Search Stock ========================
+    
+    @FXML
+    private TextField searchText;
+    
+    @FXML
+    void typeSearchText(KeyEvent event) {
+        String text = searchText.getText().trim();
+
+        if (text.isEmpty()) {
+            loadStockTable();
+        } else {
+            loadSearchStockTable(text);
+        }
+    }
+    
+    public List<InventoryStock> searchStock(String searchText) {
+
+        List<InventoryStock> stockList = new ArrayList<>();
+
+        try {
+
+            conn = DBConnection.getInstance().getConnection();
+
+            String query = "SELECT s.* FROM inventory_stock s "
+                    + "INNER JOIN container_categories c "
+                    + "ON s.category_id = c.category_id "
+                    + "WHERE c.category_name LIKE ?";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setString(1, "%" + searchText + "%");
+
+            ResultSet result = pstmt.executeQuery();
+
+            while (result.next()) {
+
+                int id = result.getInt("stock_id");
+                int categoryId = result.getInt("category_id");
+                String condition = result.getString("condition_grade");
+                int qty = result.getInt("qty_on_hand");
+                int reorder = result.getInt("reorder_level");
+
+                InventoryStock stock = new InventoryStock(
+                        id,
+                        categoryId,
+                        condition,
+                        qty,
+                        reorder
+                );
+
+                stockList.add(stock);
+            }
+
+            pstmt.close();
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            Notify.showErrorNotification(
+                    "Error", "Unable to search inventory stock!"
+            );
+        }
+
+        return stockList;
+    }
+    
+    public void loadSearchStockTable(String searchText) {
+
+        List<InventoryStock> stockList = searchStock(searchText);
+
+        List<StockTbl> stockTblList = new ArrayList<>();
+
+        String alert = null;
+
+        for (InventoryStock s : stockList) {
+
+            if (s.getQtyOnHand() > s.getReorderLevel()) {
+                alert = "OK";
+            } else {
+                alert = "Low Stock";
+            }
+
+            StockTbl stockTbl = new StockTbl(
+                    String.valueOf(s.getStockId()),
+                    getCategoryName(s.getCategoryId()),
+                    s.getConditionGrade(),
+                    s.getQtyOnHand(),
+                    s.getReorderLevel(),
+                    alert
+            );
+
+            stockTblList.add(stockTbl);
+        }
+
+        ObservableList<StockTbl> obList
+                = FXCollections.observableArrayList(stockTblList);
+
+        stockTable.setItems(obList);
     }
 }
